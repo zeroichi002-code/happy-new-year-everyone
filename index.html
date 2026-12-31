@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#06030a" />
-  <title>Selamat Tahun Baru 2027 — Vansa</title>
+  <title>Selamat Tahun Baru 2027 — Boarding Pass</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -66,7 +66,7 @@
     }
 
     /* =====================================================
-       FESTIVE ALIVE SKY BANNER ("SELAMAT TAHUN BARU 2027 VANSA")
+       FESTIVE ALIVE SKY BANNER ("SELAMAT TAHUN BARU 2027 [NAMA]")
        LAYERED WITH LIVE CANVAS SPARKS & CONVERGING FIREWORK STARS
        ===================================================== */
     #skyTribute {
@@ -288,6 +288,15 @@
       box-shadow: 0 6px 20px rgba(214, 28, 62, 0.32);
     }
 
+    .hud-btn.music-on {
+      border-color: rgba(255, 210, 125, 0.62);
+      color: var(--gold-bright);
+    }
+
+    .hud-btn .lbl {
+      display: inline;
+    }
+
     /* Bottom Floating Dock */
     .bottom-dock {
       position: fixed;
@@ -367,6 +376,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
+      overflow-y: auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -387,8 +397,9 @@
 
     .gate-card {
       width: 100%;
-      max-width: 396px;
-      padding: 34px 26px 30px;
+      max-width: 400px;
+      margin: auto 0;
+      padding: 30px 24px 26px;
       text-align: center;
       border-radius: 22px;
       border: 1px solid var(--gold-border);
@@ -471,11 +482,85 @@
     }
 
     .countdown-box {
-      padding: 13px 12px;
+      padding: 11px 12px;
       border-radius: 13px;
       border: 1px solid rgba(223, 184, 120, 0.25);
       background: rgba(8, 5, 12, 0.64);
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+    }
+
+    .checkin-form {
+      width: 100%;
+      text-align: left;
+    }
+
+    .name-input-wrap {
+      margin-bottom: 14px;
+    }
+
+    .name-input-label {
+      display: block;
+      text-align: center;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(223, 184, 120, 0.44);
+      background: rgba(8, 5, 13, 0.82);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.04em;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .name-input::placeholder {
+      color: rgba(166, 152, 145, 0.66);
+      font-weight: 400;
+      font-size: 13.5px;
+    }
+
+    .name-input:focus {
+      border-color: var(--gold-bright);
+      background: rgba(14, 7, 18, 0.94);
+      box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.20), 0 0 22px rgba(255, 235, 194, 0.16);
+    }
+
+    .name-input.error {
+      border-color: var(--crimson-bright);
+      box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.28);
+      animation: inputShake 0.36s ease;
+    }
+
+    @keyframes inputShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-4px); }
+      88% { transform: translateX(3px); }
+    }
+
+    .name-error {
+      min-height: 16px;
+      margin-top: 6px;
+      text-align: center;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 9.8px;
+      color: #ff7a93;
+      letter-spacing: 0.02em;
     }
 
     .countdown-label {
@@ -1036,7 +1121,8 @@
     body.pass-open .letter-body p:nth-child(1) { transition-delay: 0.22s; }
     body.pass-open .letter-body p:nth-child(2) { transition-delay: 0.42s; }
     body.pass-open .letter-body p:nth-child(3) { transition-delay: 0.64s; }
-    body.pass-open .letter-body p:nth-child(4) { transition-delay: 0.84s; }
+    body.pass-open .letter-body p:nth-child(4) { transition-delay: 0.82s; }
+    body.pass-open .letter-body p:nth-child(5) { transition-delay: 1.00s; }
 
     .letter-body p + p { margin-top: 10px; }
     .letter-body strong { color: var(--cream); font-weight: 600; }
@@ -1050,7 +1136,7 @@
       font-size: 12px;
       color: var(--gold-bright);
       opacity: 0;
-      transition: opacity 0.6s ease 0.98s;
+      transition: opacity 0.6s ease 1.15s;
     }
 
     body.pass-open .signature { opacity: 1; }
@@ -1353,10 +1439,11 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 440px) {
+    @media (max-width: 460px) {
       #skyTribute { top: 15%; }
       .hud-brand span:last-child { display: none; }
-      .hud-btn { padding: 6px 9px; font-size: 9.5px; }
+      .hud-btn { padding: 6px 8px; font-size: 9.5px; }
+      .hud-btn .lbl-hide-sm { display: none; }
       .ticket-part { padding: 18px 18px; }
       .route-year { font-size: 24px; }
       .baggage-grid { grid-template-columns: 1fr; gap: 11px; }
@@ -1382,7 +1469,7 @@
       <div class="tribute-year">2027</div>
       <div class="tribute-name-row">
         <span class="tribute-star">✦</span>
-        <span class="tribute-name">VANSA</span>
+        <span class="tribute-name" id="tributeName">TEMAN</span>
         <span class="tribute-star">✦</span>
       </div>
       <div class="tribute-from">— FROM SOMEPEOPLE —</div>
@@ -1393,12 +1480,13 @@
   <header class="hud-top">
     <div class="hud-brand">
       <span class="hud-dot"></span>
-      <span>FLIGHT NY-2027 • VANSA</span>
+      <span id="hudBrandText">FLIGHT NY-2027</span>
     </div>
     <div class="hud-actions">
-      <button type="button" class="hud-btn" id="soundBtn" title="Suara Kembang Api">🔊 Suara</button>
+      <button type="button" class="hud-btn music-on" id="musicBtn" title="Musik Latar (Lilin-Lilin Kecil)">🎵 <span class="lbl-hide-sm">Musik</span></button>
+      <button type="button" class="hud-btn" id="soundBtn" title="Efek Suara Kembang Api">🔊 <span class="lbl-hide-sm">SFX</span></button>
       <button type="button" class="hud-btn" id="tributeBtn" title="Nyalakan Ucapan 2027 Meriah">✨ 2027</button>
-      <button type="button" class="hud-btn" id="salvoBtn" title="Tembakkan Salvo Besar">🎆 Salvo!</button>
+      <button type="button" class="hud-btn" id="salvoBtn" title="Tembakkan Salvo Besar">🎆 <span class="lbl-hide-sm">Salvo</span></button>
       <button type="button" class="hud-btn gold-cta" id="togglePassBtn">🎫 Tiket</button>
     </div>
   </header>
@@ -1408,7 +1496,7 @@
     <div class="tap-hint" id="tapHint">Ketuk langit di mana saja untuk menembakkan kembang api ✦</div>
     <button type="button" class="open-pass-pill" id="openPassDockBtn">
       <span>🎫</span>
-      <span>Buka Boarding Pass untuk Vansa</span>
+      <span id="dockBtnText">Buka Boarding Pass 2027</span>
       <span>✈</span>
     </button>
   </div>
@@ -1424,7 +1512,7 @@
           <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
         </svg>
       </div>
-      <h1 class="gate-title">Boarding Pass untuk Vansa</h1>
+      <h1 class="gate-title">Boarding Pass 2027</h1>
       <p class="gate-sub">Dari: somepeople</p>
 
       <div class="countdown-box" id="countdownBox">
@@ -1437,15 +1525,33 @@
         </div>
       </div>
 
-      <button type="button" class="btn-launch" id="checkInBtn">
-        ✦ Check-In &amp; Nyalakan 2027
-      </button>
-      <div class="gate-note">Kota malam, kembang api meriah, komet &amp; boarding pass</div>
+      <form id="checkInForm" class="checkin-form" novalidate>
+        <div class="name-input-wrap">
+          <label class="name-input-label" for="guestNameInput">Ketik Nama Kamu untuk Check-In</label>
+          <input
+            type="text"
+            id="guestNameInput"
+            class="name-input"
+            placeholder="Ketik namamu di sini..."
+            maxlength="22"
+            autocomplete="given-name"
+            autocapitalize="words"
+            spellcheck="false"
+            required
+          />
+          <div class="name-error" id="nameError" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" class="btn-launch" id="checkInBtn">
+          ✦ Check-In &amp; Nyalakan 2027
+        </button>
+      </form>
+      <div class="gate-note">Masukkan namamu dulu untuk menyalakan kembang api di atas kota</div>
     </div>
   </div>
 
   <!-- STAGE 2: ULTRA-ALIVE BOARDING PASS MODAL (KONSEP 1 + IDE 1) -->
-  <div id="passModal" role="dialog" aria-modal="true" aria-label="Boarding Pass Menuju 2027 untuk Vansa">
+  <div id="passModal" role="dialog" aria-modal="true" aria-label="Boarding Pass Menuju 2027">
     <div class="modal-inner">
       <article class="ticket idle-float" id="ticketCard">
 
@@ -1474,7 +1580,7 @@
           <div class="pax-row">
             <div>
               <div class="label">Passenger</div>
-              <div class="pax-name" data-flap="VANSA">VANSA</div>
+              <div class="pax-name" id="paxNameEl" data-flap="GUEST">GUEST</div>
             </div>
             <div>
               <div class="label">From</div>
@@ -1544,15 +1650,20 @@
         <section class="ticket-part ticket-mid">
           <div class="letter-tag">Catatan Penerbangan</div>
           <div class="letter-body">
-            <p><strong>Selamat bersiap masuk ke tahun 2027, Van!</strong></p>
+            <p><strong>Selamat bersiap masuk ke tahun 2027, <span id="letterGuestName">Teman</span>!</strong></p>
             <p>
-              Terima kasih banyak sudah jadi teman yang asyik, seru, dan solid sepanjang 2026 kemarin.
-              Dari obrolan random sampai lelahnya rutinitas, selalu menyenangkan bisa melewati tahun ini dengan teman seperti kamu.
+              Pengumuman penting sebelum lepas landas: <strong>deadline gamonnya udah resmi selesai di 2026 ya.</strong>
+              Masa lalu cukup ditinggal saja di tahun lama, jangan ikut dibawa masuk ke 2027.
             </p>
             <p>
-              Di tahun 2027 nanti, semoga semua urusan dan rencanamu dipermudah, selalu diberi kesehatan, dan hal-hal baik datang tanpa harus membuatmu kelelahan. Jalanin pelan-pelan saja, nggak perlu terburu-buru.
+              Tapi kalau memang masih ngeyel mau bawa masa lalu itu ke 2027, ya sudah—<strong>semoga kuat-kuat deh hatinya.</strong>
+              Hati-hati saja, perjalanan jauh dengan bagasi kenangan lama itu berat.
             </p>
-            <p>Tetap jadi teman yang seru ya. Selamat tahun baru 2027!</p>
+            <p>
+              Terima kasih sudah bertahan dan melewati semua cerita sepanjang 2026 kemarin.
+              Di 2027 nanti, semoga semua urusan dan rencanamu dipermudah, selalu diberi kesehatan, dan hal-hal baik datang tanpa bikin kamu kelelahan.
+            </p>
+            <p>Jalanin pelan-pelan saja, nggak perlu terburu-buru. Selamat tahun baru 2027!</p>
           </div>
           <div class="signature">— somepeople</div>
 
@@ -1565,7 +1676,7 @@
               <div class="bag-items">
                 <button type="button" class="bag-pill allow-item">
                   <span class="pill-ico">✦</span>
-                  <span>Kesehatan &amp; ketenangan</span>
+                  <span>Kesehatan &amp; hati yang lega</span>
                 </button>
                 <button type="button" class="bag-pill allow-item">
                   <span class="pill-ico">✦</span>
@@ -1579,13 +1690,13 @@
                 <span class="bag-hint">ketuk buang</span>
               </div>
               <div class="bag-items">
-                <button type="button" class="bag-pill leave-item">
+                <button type="button" class="bag-pill leave-item" data-toast="✦ Deadline gamon selesai — masa lalu resmi ditinggal di 2026!">
+                  <span class="pill-ico">×</span>
+                  <span>Masa lalu &amp; status gamon</span>
+                </button>
+                <button type="button" class="bag-pill leave-item" data-toast="✦ Capek &amp; overthinking ditinggal — lanjut 2027 lebih ringan!">
                   <span class="pill-ico">×</span>
                   <span>Capek &amp; overthinking</span>
-                </button>
-                <button type="button" class="bag-pill leave-item">
-                  <span class="pill-ico">×</span>
-                  <span>Ragu &amp; penyesalan lama</span>
                 </button>
               </div>
             </div>
@@ -1627,7 +1738,7 @@
                   <div class="barcode-bars"></div>
                   <div class="laser-line"></div>
                 </div>
-                <div class="barcode-serial">NY-2027 • VANSA • SEAT 01A</div>
+                <div class="barcode-serial" id="barcodeSerialEl">NY-2027 • SEAT 01A</div>
               </div>
             </div>
 
@@ -1643,9 +1754,16 @@
       <div class="modal-footer">
         <button type="button" class="btn-ghost" id="closePassBtn">✦ Kembali ke Langit Kembang Api</button>
         <button type="button" class="btn-ghost" id="salvoFromModalBtn">🎆 Tembak Salvo</button>
+        <button type="button" class="btn-ghost" id="changeNameBtn">✏ Ganti Nama</button>
       </div>
     </div>
   </div>
+
+  <!-- MUSIK LATAR: otomatis memutar lilin-kecil.mp3 jika diunggah ke folder repo GitHub -->
+  <audio id="bgmAudio" loop preload="auto" playsinline>
+    <source src="lilin-kecil.mp3" type="audio/mpeg" />
+    <source src="lilin-lilin-kecil.mp3" type="audio/mpeg" />
+  </audio>
 
   <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1709,7 +1827,39 @@
       // ============================================================
       let audioCtx = null;
       let noiseBuffer = null;
+      let fireworkSfxGain = null;
+      let sfxCompressor = null;
       let soundEnabled = true;
+
+      // Auto-ducking levels: pelan saat musik nyala, besar & megah saat musik mati
+      const FW_VOL_WITH_MUSIC = 0.24;
+      const FW_VOL_NO_MUSIC = 1.35;
+      const BGM_MAX_VOL = 0.72;
+
+      function isMusicCurrentlyActive() {
+        if (!musicEnabled) return false;
+        if (musicMode === 'synth' && synthTimer !== null) return true;
+        if (bgmAudio && !bgmAudio.paused && !bgmAudio.ended) return true;
+        return musicMode === 'mp3' || musicMode === 'pending';
+      }
+
+      function updateFireworkMix(immediate) {
+        if (!audioCtx || !fireworkSfxGain) return;
+        try {
+          const target = isMusicCurrentlyActive() ? FW_VOL_WITH_MUSIC : FW_VOL_NO_MUSIC;
+          const t = audioCtx.currentTime;
+          fireworkSfxGain.gain.cancelScheduledValues(t);
+          if (immediate) {
+            fireworkSfxGain.gain.setValueAtTime(target, t);
+          } else {
+            fireworkSfxGain.gain.setTargetAtTime(target, t, 0.14);
+          }
+        } catch (e) {}
+      }
+
+      function getFireworkDest() {
+        return fireworkSfxGain || (audioCtx ? audioCtx.destination : null);
+      }
 
       function initAudio() {
         try {
@@ -1721,10 +1871,27 @@
             noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
             const data = noiseBuffer.getChannelData(0);
             for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+
+            fireworkSfxGain = audioCtx.createGain();
+            fireworkSfxGain.gain.value = musicEnabled ? FW_VOL_WITH_MUSIC : FW_VOL_NO_MUSIC;
+
+            if (typeof audioCtx.createDynamicsCompressor === 'function') {
+              sfxCompressor = audioCtx.createDynamicsCompressor();
+              sfxCompressor.threshold.value = -14;
+              sfxCompressor.knee.value = 18;
+              sfxCompressor.ratio.value = 4;
+              sfxCompressor.attack.value = 0.004;
+              sfxCompressor.release.value = 0.22;
+              fireworkSfxGain.connect(sfxCompressor);
+              sfxCompressor.connect(audioCtx.destination);
+            } else {
+              fireworkSfxGain.connect(audioCtx.destination);
+            }
           }
           if (audioCtx && audioCtx.state === 'suspended') {
             audioCtx.resume().catch(function () {});
           }
+          updateFireworkMix(false);
         } catch (err) {
           soundEnabled = false;
         }
@@ -1747,7 +1914,7 @@
           gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.56);
           src.connect(filter);
           filter.connect(gain);
-          gain.connect(audioCtx.destination);
+          gain.connect(getFireworkDest());
           src.start(t);
           src.stop(t + 0.6);
         } catch (e) {}
@@ -1766,7 +1933,7 @@
           oGain.gain.setValueAtTime(0.21 * p, t);
           oGain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
           osc.connect(oGain);
-          oGain.connect(audioCtx.destination);
+          oGain.connect(getFireworkDest());
           osc.start(t);
           osc.stop(t + 0.52);
 
@@ -1781,7 +1948,7 @@
           nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.98);
           src.connect(lp);
           lp.connect(nGain);
-          nGain.connect(audioCtx.destination);
+          nGain.connect(getFireworkDest());
           src.start(t);
           src.stop(t + 1.0);
         } catch (e) {}
@@ -1804,7 +1971,7 @@
             g.gain.exponentialRampToValueAtTime(0.001, dt + 0.045);
             src.connect(hp);
             hp.connect(g);
-            g.connect(audioCtx.destination);
+            g.connect(getFireworkDest());
             src.start(dt);
             src.stop(dt + 0.05);
           }
@@ -1825,7 +1992,7 @@
             g.gain.linearRampToValueAtTime(0.052, base + idx * 0.07 + 0.025);
             g.gain.exponentialRampToValueAtTime(0.0008, base + idx * 0.07 + 1.45);
             osc.connect(g);
-            g.connect(audioCtx.destination);
+            g.connect(getFireworkDest());
             osc.start(base + idx * 0.07);
             osc.stop(base + idx * 0.07 + 1.5);
           }
@@ -1871,6 +2038,192 @@
           osc.start(t);
           osc.stop(t + 0.2);
         } catch (e) {}
+      }
+
+      // ============================================================
+      // 2B. BACKGROUND MUSIC ENGINE (lilin-kecil.mp3 + MIDNIGHT PIANO FALLBACK)
+      // ============================================================
+      const bgmAudio = document.getElementById('bgmAudio');
+      let musicEnabled = true;
+      let musicMode = 'none'; // 'mp3' | 'synth' | 'none'
+      let synthTimer = null;
+      let synthStep = 0;
+      let mp3FadeTimer = null;
+
+      // Original warm nostalgic midnight New Year piano progression (fallback if lilin-kecil.mp3 not uploaded yet)
+      const FALLBACK_CHORDS = [
+        [261.63, 329.63, 392.00, 493.88], // Cmaj7
+        [220.00, 261.63, 329.63, 392.00], // Am7
+        [174.61, 220.00, 261.63, 329.63], // Fmaj7
+        [196.00, 246.94, 293.66, 392.00]  // G6
+      ];
+      const FALLBACK_ARP = [
+        523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392.00,
+        440.00, 523.25, 659.25, 523.25, 493.88, 523.25, 440.00, 329.63,
+        349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 349.23,
+        392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 440.00, 392.00
+      ];
+
+      function playPianoNote(freq, dur, vol, isPad) {
+        if (!musicEnabled || !audioCtx) return;
+        try {
+          const t = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const lp = audioCtx.createBiquadFilter();
+          const g = audioCtx.createGain();
+          osc.type = isPad ? 'sine' : 'triangle';
+          osc2.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          osc2.frequency.setValueAtTime(freq * 2, t);
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(isPad ? 900 : 2100, t);
+
+          const g2 = audioCtx.createGain();
+          g2.gain.value = isPad ? 0.08 : 0.16;
+
+          g.gain.setValueAtTime(0.0005, t);
+          g.gain.linearRampToValueAtTime(vol, t + (isPad ? 0.45 : 0.035));
+          g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+
+          osc.connect(lp);
+          osc2.connect(g2);
+          g2.connect(lp);
+          lp.connect(g);
+          g.connect(audioCtx.destination);
+
+          osc.start(t);
+          osc2.start(t);
+          osc.stop(t + dur + 0.05);
+          osc2.stop(t + dur + 0.05);
+        } catch (e) {}
+      }
+
+      function stopFallbackSynth() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+      }
+
+      function startFallbackSynth() {
+        if (!musicEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        stopFallbackSynth();
+        musicMode = 'synth';
+        updateFireworkMix(false);
+
+        function tickNote() {
+          if (!musicEnabled || musicMode !== 'synth') return;
+          const chordIdx = Math.floor(synthStep / 8) % FALLBACK_CHORDS.length;
+          if (synthStep % 8 === 0) {
+            const chord = FALLBACK_CHORDS[chordIdx];
+            for (let i = 0; i < chord.length; i++) {
+              playPianoNote(chord[i], 3.8, 0.022, true);
+            }
+          }
+          const melFreq = FALLBACK_ARP[synthStep % FALLBACK_ARP.length];
+          playPianoNote(melFreq, 1.35, 0.038, false);
+          synthStep++;
+        }
+
+        tickNote();
+        synthTimer = setInterval(tickNote, 470);
+      }
+
+      function fadeInMp3() {
+        if (!bgmAudio) return;
+        if (mp3FadeTimer) clearInterval(mp3FadeTimer);
+        bgmAudio.volume = 0.04;
+        mp3FadeTimer = setInterval(function () {
+          if (!bgmAudio || bgmAudio.paused) {
+            clearInterval(mp3FadeTimer);
+            mp3FadeTimer = null;
+            return;
+          }
+          const nextVol = Math.min(BGM_MAX_VOL, bgmAudio.volume + 0.04);
+          bgmAudio.volume = nextVol;
+          if (nextVol >= BGM_MAX_VOL) {
+            clearInterval(mp3FadeTimer);
+            mp3FadeTimer = null;
+          }
+        }, 85);
+      }
+
+      function startBackgroundMusic() {
+        if (!musicEnabled) return;
+        musicMode = 'pending';
+        initAudio();
+        updateFireworkMix(false);
+        if (bgmAudio) {
+          try {
+            const playPromise = bgmAudio.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise.then(function () {
+                if (!musicEnabled) {
+                  try { bgmAudio.pause(); } catch (e) {}
+                  musicMode = 'none';
+                  updateFireworkMix(false);
+                  return;
+                }
+                stopFallbackSynth();
+                musicMode = 'mp3';
+                fadeInMp3();
+                updateFireworkMix(false);
+              }).catch(function () {
+                if (!musicEnabled) {
+                  musicMode = 'none';
+                  updateFireworkMix(false);
+                  return;
+                }
+                // If lilin-kecil.mp3 is missing or unavailable, seamlessly start warm midnight piano fallback
+                startFallbackSynth();
+              });
+            } else {
+              musicMode = 'mp3';
+              fadeInMp3();
+              updateFireworkMix(false);
+            }
+          } catch (e) {
+            startFallbackSynth();
+          }
+        } else {
+          startFallbackSynth();
+        }
+      }
+
+      function stopBackgroundMusic() {
+        musicMode = 'none';
+        if (mp3FadeTimer) {
+          clearInterval(mp3FadeTimer);
+          mp3FadeTimer = null;
+        }
+        if (bgmAudio) {
+          try { bgmAudio.pause(); } catch (e) {}
+        }
+        stopFallbackSynth();
+        updateFireworkMix(false);
+      }
+
+      // Sync fireworks volume automatically if OS/browser pauses or resumes the audio
+      if (bgmAudio) {
+        bgmAudio.addEventListener('play', function () {
+          musicMode = 'mp3';
+          updateFireworkMix(false);
+        });
+        bgmAudio.addEventListener('pause', function () {
+          if (musicMode === 'mp3') {
+            musicMode = 'none';
+            updateFireworkMix(false);
+          }
+        });
+        bgmAudio.addEventListener('ended', function () {
+          if (musicMode === 'mp3') {
+            musicMode = 'none';
+            updateFireworkMix(false);
+          }
+        });
       }
 
       // ============================================================
@@ -2600,7 +2953,7 @@
               let out = '';
               for (let i = 0; i < target.length; i++) {
                 const ch = target[i];
-                if (ch === ' ' || ch === ':' || ch === '-') out += ch;
+                if (ch === ' ' || ch === ':' || ch === '-' || ch === '.' || ch === '\'') out += ch;
                 else if (step >= i * 2 + 6) out += ch;
                 else out += FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
               }
@@ -2828,7 +3181,7 @@
         });
       }
 
-      // 6) FESTIVE & ALIVE "SELAMAT TAHUN BARU 2027 VANSA" CELEBRATION!
+      // 6) FESTIVE & ALIVE "SELAMAT TAHUN BARU 2027 [NAMA]" CELEBRATION!
       const skyTributeEl = document.getElementById('skyTribute');
       let tributeActiveTimer = 0;
 
@@ -2838,7 +3191,7 @@
         playGalaChime();
         playBoom(1.1);
 
-        // Explosive golden-crimson ring halo right behind the "2027 VANSA" banner!
+        // Explosive golden-crimson ring halo right behind the "2027" banner!
         const cx = W * 0.5;
         const cy = Math.max(H * 0.24, 155);
         addFlash(cx, cy, 240, 'rgba(255,205,112,0.42)', 'rgba(255, 190, 95, ');
@@ -3022,7 +3375,7 @@
             nextPlaneIn = randRange(11, 18);
           }
 
-          // Alive fairy-spark emissions around the "2027 VANSA" tribute banner while active!
+          // Alive fairy-spark emissions around the "2027" tribute banner while active!
           if (tributeActiveTimer > 0) {
             tributeActiveTimer -= dt;
             if (Math.random() < 0.55 && !document.body.classList.contains('pass-open')) {
@@ -3284,7 +3637,16 @@
       // 10. UI & INTERACTIVE BOARDING PASS CONTROLS
       // ============================================================
       const gateOverlay = document.getElementById('gateOverlay');
-      const checkInBtn = document.getElementById('checkInBtn');
+      const checkInForm = document.getElementById('checkInForm');
+      const guestNameInput = document.getElementById('guestNameInput');
+      const nameError = document.getElementById('nameError');
+      const tributeNameEl = document.getElementById('tributeName');
+      const hudBrandText = document.getElementById('hudBrandText');
+      const dockBtnText = document.getElementById('dockBtnText');
+      const paxNameEl = document.getElementById('paxNameEl');
+      const letterGuestNameEl = document.getElementById('letterGuestName');
+      const barcodeSerialEl = document.getElementById('barcodeSerialEl');
+      const musicBtn = document.getElementById('musicBtn');
       const soundBtn = document.getElementById('soundBtn');
       const tributeBtn = document.getElementById('tributeBtn');
       const salvoBtn = document.getElementById('salvoBtn');
@@ -3292,6 +3654,7 @@
       const openPassDockBtn = document.getElementById('openPassDockBtn');
       const closePassBtn = document.getElementById('closePassBtn');
       const salvoFromModalBtn = document.getElementById('salvoFromModalBtn');
+      const changeNameBtn = document.getElementById('changeNameBtn');
       const passModal = document.getElementById('passModal');
       const ticketCard = document.getElementById('ticketCard');
       const stampBtn = document.getElementById('stampBtn');
@@ -3306,6 +3669,49 @@
       const tapHint = document.getElementById('tapHint');
 
       let isBoarded = false;
+      let guestNameDisplay = 'Teman';
+      let guestNameUpper = 'TEMAN';
+
+      function formatGuestName(raw) {
+        const cleaned = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 22);
+        if (!cleaned) return '';
+        // If user typed all lowercase, gently convert to Title Case
+        if (cleaned === cleaned.toLowerCase()) {
+          return cleaned.replace(/(^|\s)\S/g, function (m) { return m.toUpperCase(); });
+        }
+        return cleaned;
+      }
+
+      function applyGuestName(name) {
+        guestNameDisplay = name;
+        guestNameUpper = name.toUpperCase();
+        document.title = 'Selamat Tahun Baru 2027 — ' + guestNameDisplay;
+        if (tributeNameEl) tributeNameEl.textContent = guestNameUpper;
+        if (hudBrandText) hudBrandText.textContent = 'FLIGHT NY-2027 • ' + guestNameUpper;
+        if (dockBtnText) dockBtnText.textContent = 'Buka Boarding Pass untuk ' + guestNameDisplay;
+        if (paxNameEl) {
+          paxNameEl.setAttribute('data-flap', guestNameUpper);
+          paxNameEl.textContent = guestNameUpper;
+        }
+        if (letterGuestNameEl) letterGuestNameEl.textContent = guestNameDisplay;
+        if (barcodeSerialEl) barcodeSerialEl.textContent = 'NY-2027 • ' + guestNameUpper + ' • SEAT 01A';
+      }
+
+      // Optional URL query prefill (?nama=Budi or ?to=Budi)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlName = params.get('nama') || params.get('name') || params.get('to');
+        if (urlName && guestNameInput) {
+          guestNameInput.value = formatGuestName(urlName);
+        }
+      } catch (e) {}
+
+      if (guestNameInput) {
+        guestNameInput.addEventListener('input', function () {
+          guestNameInput.classList.remove('error');
+          if (nameError) nameError.textContent = '';
+        });
+      }
 
       function setPassOpen(isOpen) {
         if (isOpen) {
@@ -3321,16 +3727,47 @@
         }
       }
 
-      checkInBtn.addEventListener('click', function () {
+      checkInForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formatted = formatGuestName(guestNameInput ? guestNameInput.value : '');
+        if (!formatted) {
+          if (nameError) nameError.textContent = 'Ketik nama kamu dulu ya sebelum lepas landas ✦';
+          if (guestNameInput) {
+            guestNameInput.classList.remove('error');
+            void guestNameInput.offsetWidth;
+            guestNameInput.classList.add('error');
+            guestNameInput.focus();
+          }
+          playSoftPing(360);
+          return;
+        }
+
+        applyGuestName(formatted);
+        if (guestNameInput) guestNameInput.blur();
         initAudio();
+        startBackgroundMusic();
         gateOverlay.classList.add('hidden');
         document.body.classList.add('show-live');
         showRunning = true;
         cycleTime = 0;
         triggeredIdx = -1;
+        window.scrollTo(0, 0);
         setTimeout(function () {
           if (tapHint) tapHint.style.opacity = '0';
         }, 6500);
+      });
+
+      changeNameBtn.addEventListener('click', function () {
+        initAudio();
+        setPassOpen(false);
+        gateOverlay.classList.remove('hidden');
+        if (guestNameInput) {
+          guestNameInput.value = guestNameDisplay;
+          setTimeout(function () {
+            guestNameInput.focus();
+            guestNameInput.select();
+          }, 180);
+        }
       });
 
       togglePassBtn.addEventListener('click', function () {
@@ -3352,10 +3789,35 @@
         if (e.target === passModal) setPassOpen(false);
       });
 
+      function updateMusicBtnUI() {
+        if (!musicBtn) return;
+        musicBtn.classList.toggle('music-on', musicEnabled);
+        musicBtn.innerHTML = musicEnabled
+          ? '🎵 <span class="lbl-hide-sm">Musik</span>'
+          : '🔇 <span class="lbl-hide-sm">Musik</span>';
+      }
+
+      if (musicBtn) {
+        musicBtn.addEventListener('click', function () {
+          initAudio();
+          musicEnabled = !musicEnabled;
+          updateMusicBtnUI();
+          if (musicEnabled) {
+            startBackgroundMusic();
+            showToast('🎵 Musik nyala — suara kembang api dipelankan');
+          } else {
+            stopBackgroundMusic();
+            showToast('🔇 Musik mati — suara kembang api diperbesar');
+          }
+        });
+      }
+
       soundBtn.addEventListener('click', function () {
         initAudio();
         soundEnabled = !soundEnabled;
-        soundBtn.textContent = soundEnabled ? '🔊 Suara' : '🔇 Bisu';
+        soundBtn.innerHTML = soundEnabled
+          ? '🔊 <span class="lbl-hide-sm">SFX</span>'
+          : '🔇 <span class="lbl-hide-sm">SFX</span>';
       });
 
       tributeBtn.addEventListener('click', function () {
@@ -3392,7 +3854,7 @@
           btn.querySelector('.pill-ico').textContent = discarded ? '✓' : '×';
           playSoftPing(discarded ? 520 : 420);
           if (discarded) {
-            showToast('✦ Ditinggal di 2026 — lanjut lebih lega!');
+            showToast(btn.getAttribute('data-toast') || '✦ Ditinggal di 2026 — lanjut lebih lega!');
             launchRocket(0.50, 0.50, 0.25, 'star', 2, 4, 0.9);
           }
         });
@@ -3429,7 +3891,7 @@
           stampBtn.classList.add('restamp');
 
           launchMegaSalvo();
-          showToast('✈ Boarding 2027 berhasil — Selamat Tahun Baru, Van!');
+          showToast('✈ Boarding 2027 berhasil — Selamat Tahun Baru, ' + guestNameDisplay + '!');
         } else {
           playSoftPing(620);
           stubDetachWrap.classList.remove('torn');
@@ -3448,7 +3910,7 @@
       const tapKinds = ['chrys', 'star', 'willow', 'crossette'];
       let tapCount = 0;
       stageEl.addEventListener('pointerdown', function (e) {
-        if (!showRunning || document.body.classList.contains('pass-open')) return;
+        if (!showRunning || document.body.classList.contains('pass-open') || !gateOverlay.classList.contains('hidden')) return;
         initAudio();
         const nx = Math.max(0.08, Math.min(0.92, e.clientX / W));
         const ny = Math.max(0.12, Math.min(0.68, e.clientY / horizonY));
