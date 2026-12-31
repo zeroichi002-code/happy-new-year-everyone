@@ -1,3952 +1,717 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#06030a" />
-  <title>Selamat Tahun Baru 2027 — Boarding Pass</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year 2027 Flight • Boarding Pass</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    :root {
-      --bg: #05020a;
-      --crimson: #e62145;
-      --crimson-bright: #ff4d6d;
-      --gold: #dfb878;
-      --gold-bright: #ffebc2;
-      --gold-muted: #9e8155;
-      --gold-line: rgba(223, 184, 120, 0.28);
-      --gold-border: rgba(223, 184, 120, 0.48);
-      --cream: #faf2e8;
-      --text-soft: #e6dad0;
-      --muted: #a69891;
-      --notch: 11px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      background: var(--bg);
-      color: var(--cream);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      user-select: none;
-    }
-
-    /* =====================================================
-       FULL-VIEWPORT SKY STAGE (CITY + BRIDGE + FIREWORKS + COMETS + PLANE)
-       ===================================================== */
-    #skyStage {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      cursor: crosshair;
-      background:
-        radial-gradient(ellipse 100% 55% at 50% 84%, rgba(160, 22, 54, 0.26), transparent 72%),
-        radial-gradient(ellipse 75% 48% at 50% 0%, rgba(28, 34, 72, 0.36), transparent 70%),
-        linear-gradient(180deg, #04040e 0%, #090514 55%, #120614 82%, #050209 100%);
-    }
-
-    #fxCanvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* =====================================================
-       FESTIVE ALIVE SKY BANNER ("SELAMAT TAHUN BARU 2027 [NAMA]")
-       LAYERED WITH LIVE CANVAS SPARKS & CONVERGING FIREWORK STARS
-       ===================================================== */
-    #skyTribute {
-      position: fixed;
-      top: 17%;
-      left: 50%;
-      transform: translateX(-50%) scale(0.86);
-      z-index: 14;
-      pointer-events: none;
-      text-align: center;
-      width: min(92vw, 680px);
-      opacity: 0;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #skyTribute.active {
-      opacity: 1;
-      transform: translateX(-50%) scale(1);
-    }
-
-    body.pass-open #skyTribute {
-      opacity: 0.14 !important;
-      filter: blur(2px);
-    }
-
-    .tribute-wrap {
-      position: relative;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      animation: tributeFloat 4.2s ease-in-out infinite;
-    }
-
-    @keyframes tributeFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .tribute-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(9px, 2.2vw, 11.5px);
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      text-shadow: 0 0 14px rgba(255, 224, 150, 0.75), 0 0 26px rgba(255, 45, 85, 0.55);
-      margin-bottom: 4px;
-    }
-
-    .tribute-year {
-      position: relative;
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(54px, 14vw, 112px);
-      font-weight: 800;
-      line-height: 0.96;
-      letter-spacing: 0.1em;
-      background: linear-gradient(
-        110deg,
-        #fff8e6 0%,
-        #f7cf78 24%,
-        #ff476c 48%,
-        #fff6dc 58%,
-        #f0bc63 78%,
-        #ff5c7a 100%
-      );
-      background-size: 230% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter:
-        drop-shadow(0 0 16px rgba(255, 210, 112, 0.52))
-        drop-shadow(0 0 38px rgba(230, 33, 69, 0.45));
-      animation: shimmerGold 3.8s linear infinite;
-    }
-
-    @keyframes shimmerGold {
-      0% { background-position: 0% center; }
-      100% { background-position: 230% center; }
-    }
-
-    .tribute-name-row {
-      margin-top: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 235, 194, 0.42);
-      background: linear-gradient(90deg, rgba(15, 5, 18, 0.25), rgba(55, 10, 28, 0.52), rgba(15, 5, 18, 0.25));
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      box-shadow: 0 0 28px rgba(230, 33, 69, 0.28), inset 0 0 14px rgba(255, 235, 194, 0.12);
-    }
-
-    .tribute-name {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(14px, 4.2vw, 25px);
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: #fff6e6;
-      text-shadow:
-        0 0 12px rgba(255, 232, 175, 0.9),
-        0 0 28px rgba(255, 45, 85, 0.72);
-    }
-
-    .tribute-star {
-      color: #ffcf6e;
-      font-size: clamp(11px, 3vw, 16px);
-      animation: starPulse 1.4s ease-in-out infinite alternate;
-      text-shadow: 0 0 12px #ff4d6d;
-    }
-
-    @keyframes starPulse {
-      from { transform: scale(0.82) rotate(-10deg); opacity: 0.7; }
-      to { transform: scale(1.22) rotate(12deg); opacity: 1; }
-    }
-
-    .tribute-from {
-      margin-top: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(9.5px, 2.4vw, 11.5px);
-      letter-spacing: 0.2em;
-      color: rgba(255, 235, 194, 0.85);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    }
-
-    /* =====================================================
-       TOP FLOATING HUD
-       ===================================================== */
-    .hud-top {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(-10px);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body.show-live .hud-top {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .hud-brand {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(12, 7, 16, 0.74);
-      border: 1px solid rgba(223, 184, 120, 0.36);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: var(--gold-bright);
-    }
-
-    .hud-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--crimson-bright);
-      box-shadow: 0 0 9px var(--crimson-bright);
-      animation: pulseGlow 1.6s ease-in-out infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.38; transform: scale(0.75); }
-    }
-
-    .hud-actions {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hud-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(223, 184, 120, 0.36);
-      background: rgba(14, 8, 18, 0.76);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: var(--cream);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .hud-btn:hover {
-      background: rgba(230, 33, 69, 0.28);
-      border-color: var(--gold-bright);
-    }
-
-    .hud-btn:active { transform: scale(0.95); }
-
-    .hud-btn.gold-cta {
-      border-color: rgba(255, 235, 194, 0.74);
-      background: linear-gradient(135deg, rgba(214, 28, 62, 0.78), rgba(223, 184, 120, 0.42));
-      color: var(--gold-bright);
-      box-shadow: 0 6px 20px rgba(214, 28, 62, 0.32);
-    }
-
-    .hud-btn.music-on {
-      border-color: rgba(255, 210, 125, 0.62);
-      color: var(--gold-bright);
-    }
-
-    .hud-btn .lbl {
-      display: inline;
-    }
-
-    /* Bottom Floating Dock */
-    .bottom-dock {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      width: max-content;
-      max-width: calc(100vw - 28px);
-    }
-
-    body.show-live .bottom-dock {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    body.pass-open .bottom-dock {
-      opacity: 0;
-      transform: translateX(-50%) translateY(18px);
-      pointer-events: none;
-    }
-
-    .tap-hint {
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(11, 6, 15, 0.66);
-      border: 1px solid rgba(223, 184, 120, 0.25);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
-      color: rgba(250, 242, 232, 0.82);
-      text-align: center;
-      transition: opacity 0.6s ease;
-    }
-
-    .open-pass-pill {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 11px 20px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-bright);
-      background: linear-gradient(135deg, rgba(24, 14, 20, 0.94), rgba(54, 12, 28, 0.94));
-      color: var(--gold-bright);
+    body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.68), 0 0 26px rgba(230, 33, 69, 0.34);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-      animation: pillFloat 2.8s ease-in-out infinite;
-    }
-
-    .open-pass-pill:hover {
-      transform: translateY(-2px) scale(1.02);
-      filter: brightness(1.08);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 36px rgba(255, 235, 194, 0.38);
-    }
-
-    @keyframes pillFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-
-    /* =====================================================
-       STAGE 1: CHECK-IN GATE OVERLAY
-       ===================================================== */
-    #gateOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      overflow-y: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at 50% 34%, rgba(230, 33, 69, 0.18), rgba(6, 3, 10, 0.90) 64%),
-        rgba(6, 3, 10, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
-    }
-
-    #gateOverlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gate-card {
-      width: 100%;
-      max-width: 400px;
-      margin: auto 0;
-      padding: 30px 24px 26px;
-      text-align: center;
-      border-radius: 22px;
-      border: 1px solid var(--gold-border);
-      background:
-        radial-gradient(ellipse 90% 60% at 50% 0%, rgba(230, 33, 69, 0.16), transparent 62%),
-        linear-gradient(165deg, rgba(24, 16, 22, 0.95), rgba(10, 7, 13, 0.98));
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 235, 194, 0.18);
-      transform: translateY(0) scale(1);
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #gateOverlay.hidden .gate-card {
-      transform: translateY(-20px) scale(0.95);
-    }
-
-    .gate-eyebrow {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 9.8px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
-    }
-
-    .radar-wrap {
-      position: relative;
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .radar-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1px dashed rgba(223, 184, 120, 0.48);
-      animation: spinSlow 18s linear infinite;
-    }
-
-    .radar-ring.inner {
-      inset: 11px;
-      border-style: solid;
-      border-color: rgba(255, 77, 109, 0.42);
-      animation-direction: reverse;
-      animation-duration: 13s;
-    }
-
-    .radar-wrap svg {
-      width: 30px;
-      height: 30px;
-      fill: var(--gold-bright);
-      filter: drop-shadow(0 0 12px rgba(255, 235, 194, 0.6));
-    }
-
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .gate-title {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 25px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1.25;
-      background: linear-gradient(135deg, #fff8e6 0%, #f5cb78 50%, #ff5c7a 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
-    }
-
-    .gate-sub {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .countdown-box {
-      padding: 11px 12px;
-      border-radius: 13px;
-      border: 1px solid rgba(223, 184, 120, 0.25);
-      background: rgba(8, 5, 12, 0.64);
-      margin-bottom: 18px;
-    }
-
-    .checkin-form {
-      width: 100%;
-      text-align: left;
-    }
-
-    .name-input-wrap {
-      margin-bottom: 14px;
-    }
-
-    .name-input-label {
-      display: block;
-      text-align: center;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 9px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .name-input {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(223, 184, 120, 0.44);
-      background: rgba(8, 5, 13, 0.82);
-      color: var(--cream);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      text-align: center;
-      letter-spacing: 0.04em;
-      outline: none;
-      user-select: text;
-      -webkit-user-select: text;
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-    }
-
-    .name-input::placeholder {
-      color: rgba(166, 152, 145, 0.66);
-      font-weight: 400;
-      font-size: 13.5px;
-    }
-
-    .name-input:focus {
-      border-color: var(--gold-bright);
-      background: rgba(14, 7, 18, 0.94);
-      box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.20), 0 0 22px rgba(255, 235, 194, 0.16);
-    }
-
-    .name-input.error {
-      border-color: var(--crimson-bright);
-      box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.28);
-      animation: inputShake 0.36s ease;
-    }
-
-    @keyframes inputShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      45% { transform: translateX(6px); }
-      70% { transform: translateX(-4px); }
-      88% { transform: translateX(3px); }
-    }
-
-    .name-error {
-      min-height: 16px;
-      margin-top: 6px;
-      text-align: center;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 9.8px;
-      color: #ff7a93;
-      letter-spacing: 0.02em;
-    }
-
-    .countdown-label {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 8.8px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold-muted);
-      margin-bottom: 8px;
-    }
-
-    .countdown-grid {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-    }
-
-    .cd-item { min-width: 44px; }
-
-    .cd-num {
-      display: block;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      line-height: 1.2;
-    }
-
-    .cd-unit {
-      display: block;
-      font-size: 8.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .cd-ready {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--gold-bright);
-      padding: 6px 0;
-    }
-
-    .btn-launch {
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 235, 194, 0.82);
-      background: linear-gradient(135deg, #db1d43 0%, #e85d44 52%, #e3b468 100%);
-      color: #fffbf4;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      box-shadow: 0 12px 34px rgba(219, 29, 67, 0.42);
-      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-launch:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-      box-shadow: 0 16px 40px rgba(219, 29, 67, 0.54);
-    }
-
-    .btn-launch:active { transform: translateY(1px); }
-
-    .gate-note {
-      margin-top: 13px;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 9.8px;
-      color: #887b89;
-    }
-
-    /* =====================================================
-       STAGE 2: ULTRA-ALIVE BOARDING PASS MODAL (KONSEP 1 + IDE 1)
-       ===================================================== */
-    #passModal {
-      position: fixed;
-      inset: 0;
-      z-index: 45;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 66px 16px 40px;
-      background: rgba(6, 3, 10, 0.50);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(223, 184, 120, 0.32) transparent;
-    }
-
-    body.pass-open #passModal {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .modal-inner {
-      width: 100%;
-      max-width: 448px;
-      margin: auto 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      perspective: 1300px;
-    }
-
-    .ticket {
-      position: relative;
-      width: 100%;
-      filter: drop-shadow(0 30px 70px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 28px rgba(223, 184, 120, 0.12));
-      transform-style: preserve-3d;
-      opacity: 0;
-      transform: translateY(34px) scale(0.95) rotateX(6deg);
-      transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body.pass-open .ticket {
-      opacity: 1;
-      transform: translateY(0) scale(1) rotateX(0deg);
-    }
-
-    body.pass-open .ticket.idle-float {
-      animation: ticketBreathe 5.6s ease-in-out infinite;
-    }
-
-    @keyframes ticketBreathe {
-      0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
-      50% { transform: translateY(-4px) rotateX(0.8deg) rotateY(-0.6deg); }
-    }
-
-    .ticket-part {
-      position: relative;
-      background:
-        radial-gradient(ellipse 95% 70% at 88% 12%, rgba(230, 33, 69, 0.11), transparent 58%),
-        radial-gradient(ellipse 80% 60% at 15% 85%, rgba(223, 184, 120, 0.09), transparent 60%),
-        linear-gradient(170deg, rgba(25, 18, 22, 0.94) 0%, rgba(12, 9, 14, 0.96) 100%);
-      border-left: 1px solid var(--gold-border);
-      border-right: 1px solid var(--gold-border);
-      padding: 22px 24px;
+      background: radial-gradient(circle at center, #0a0e1a 0%, #03050c 100%);
       overflow: hidden;
+      touch-action: manipulation;
     }
+    .text-mono { font-family: 'Share Tech Mono', monospace; }
+    .serif-title { font-family: 'Playfair Display', serif; }
 
-    .ticket-part::after {
-      content: "";
-      position: absolute;
-      top: -40%;
-      left: -130%;
-      width: 65%;
-      height: 180%;
-      background: linear-gradient(
-        105deg,
-        transparent 0%,
-        rgba(255, 235, 194, 0.03) 36%,
-        rgba(255, 235, 194, 0.12) 50%,
-        rgba(255, 77, 109, 0.06) 58%,
-        transparent 74%
-      );
-      transform: skewX(-18deg);
-      pointer-events: none;
-      animation: foilSweep 6.8s ease-in-out infinite;
+    /* Animated stars & glow */
+    .glow-gold {
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.6), 0 0 20px rgba(212, 175, 55, 0.4);
     }
-
-    @keyframes foilSweep {
-      0%, 58% { left: -130%; opacity: 0; }
-      68% { opacity: 1; }
-      100% { left: 165%; opacity: 0; }
-    }
-
-    .ticket-part::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        circle 210px at var(--mx, 50%) var(--my, 20%),
-        rgba(255, 235, 194, 0.10),
-        rgba(255, 77, 109, 0.04) 40%,
-        transparent 70%
-      );
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .ticket:hover .ticket-part::before { opacity: 1; }
-
-    .ticket-sky-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.68;
-    }
-
-    .ticket-top {
-      border-top: 1px solid rgba(255, 235, 194, 0.56);
-      border-radius: 18px 18px 0 0;
-      padding-bottom: 18px;
-      -webkit-mask:
-        radial-gradient(circle var(--notch) at 0 100%, transparent 10.5px, #000 11px) bottom left / 51% 100% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 100%, transparent 10.5px, #000 11px) bottom right / 51% 100% no-repeat;
-      mask:
-        radial-gradient(circle var(--notch) at 0 100%, transparent 10.5px, #000 11px) bottom left / 51% 100% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 100%, transparent 10.5px, #000 11px) bottom right / 51% 100% no-repeat;
-    }
-
-    .ticket-mid {
-      padding-top: 20px;
-      padding-bottom: 20px;
-      -webkit-mask:
-        radial-gradient(circle var(--notch) at 0 0, transparent 10.5px, #000 11px) top left / 51% 51% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 0, transparent 10.5px, #000 11px) top right / 51% 51% no-repeat,
-        radial-gradient(circle var(--notch) at 0 100%, transparent 10.5px, #000 11px) bottom left / 51% 51% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 100%, transparent 10.5px, #000 11px) bottom right / 51% 51% no-repeat;
-      mask:
-        radial-gradient(circle var(--notch) at 0 0, transparent 10.5px, #000 11px) top left / 51% 51% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 0, transparent 10.5px, #000 11px) top right / 51% 51% no-repeat,
-        radial-gradient(circle var(--notch) at 0 100%, transparent 10.5px, #000 11px) bottom left / 51% 51% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 100%, transparent 10.5px, #000 11px) bottom right / 51% 51% no-repeat;
-    }
-
-    .stub-detach-wrap {
-      position: relative;
-      width: 100%;
-      transform-origin: top left;
-      transition: transform 0.72s cubic-bezier(0.22, 1.25, 0.36, 1), filter 0.5s ease;
-    }
-
-    .stub-detach-wrap.torn {
-      transform: translateY(15px) rotate(-1.6deg);
-      filter: drop-shadow(0 18px 34px rgba(230, 33, 69, 0.25));
-    }
-
-    .ticket-stub {
-      border-bottom: 1px solid rgba(255, 235, 194, 0.52);
-      border-radius: 0 0 18px 18px;
-      padding-top: 20px;
-      padding-bottom: 22px;
-      -webkit-mask:
-        radial-gradient(circle var(--notch) at 0 0, transparent 10.5px, #000 11px) top left / 51% 100% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 0, transparent 10.5px, #000 11px) top right / 51% 100% no-repeat;
-      mask:
-        radial-gradient(circle var(--notch) at 0 0, transparent 10.5px, #000 11px) top left / 51% 100% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 0, transparent 10.5px, #000 11px) top right / 51% 100% no-repeat;
-    }
-
-    .tear-line {
-      height: 0;
-      margin: 0 16px;
-      border-top: 1px dashed rgba(223, 184, 120, 0.48);
-      position: relative;
-      z-index: 5;
-      transition: border-color 0.4s ease;
-    }
-
-    .tear-line.tear-active {
-      border-top-color: rgba(255, 77, 109, 0.75);
-    }
-
-    .header-row {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 15px;
-      border-bottom: 1px solid var(--gold-line);
-    }
-
-    .brand { display: flex; align-items: center; gap: 10px; }
-
-    .brand-icon {
-      position: relative;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 235, 194, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, rgba(230, 33, 69, 0.28), rgba(223, 184, 120, 0.16));
-      flex-shrink: 0;
-    }
-
-    .brand-icon::after {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 1px dashed rgba(223, 184, 120, 0.38);
-      animation: spinSlow 16s linear infinite;
-    }
-
-    .brand-icon svg { width: 16px; height: 16px; fill: var(--gold-bright); }
-
-    .brand-title {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--gold-bright);
-    }
-
-    .brand-sub {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 8.6px;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .flight-badge { text-align: right; }
-
-    .flight-code {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--gold-bright);
-      margin-bottom: 4px;
-    }
-
-    .live-clock {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 9.2px;
-      color: var(--crimson-bright);
-      letter-spacing: 0.08em;
-    }
-
-    .pax-row {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      padding: 15px 0;
-      border-bottom: 1px solid var(--gold-line);
-    }
-
-    .label {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 8.6px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold-muted);
-      margin-bottom: 4px;
-    }
-
-    .pax-name {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--cream);
-      text-shadow: 0 0 18px rgba(255, 235, 194, 0.25);
-    }
-
-    .pax-from {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--gold-bright);
-      padding-top: 4px;
-    }
-
-    .route-row {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 0 14px;
-      border-bottom: 1px solid var(--gold-line);
-    }
-
-    .route-endpoint.right { text-align: right; }
-
-    .route-year {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--gold-bright);
-      line-height: 1.05;
-    }
-
-    .route-year.next {
-      background: linear-gradient(135deg, #fff6de 0%, #f4c675 50%, #ff5c7a 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.28));
-    }
-
-    .route-desc {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 8.6px;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .route-track {
-      position: relative;
-      height: 44px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .route-svg { width: 100%; height: 34px; overflow: visible; }
-
-    .route-arc-flow {
-      stroke-dasharray: 5 5;
-      animation: dashFlow 1.6s linear infinite;
-    }
-
-    @keyframes dashFlow {
-      from { stroke-dashoffset: 20; }
-      to { stroke-dashoffset: 0; }
-    }
-
-    .route-beacon {
-      animation: beaconPulse 2.2s ease-out infinite;
-      transform-origin: center;
-    }
-
-    @keyframes beaconPulse {
-      0% { r: 2.8; opacity: 0.9; }
-      100% { r: 10; opacity: 0; }
-    }
-
-    .route-plane-wrap {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .route-plane {
-      position: absolute;
-      width: 19px;
-      height: 19px;
-      fill: var(--gold-bright);
-      filter: drop-shadow(0 0 9px rgba(255, 235, 194, 0.85));
-      transform: translate(-50%, -50%) rotate(90deg);
-    }
-
-    .route-telemetry {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 8px;
-      letter-spacing: 0.14em;
-      color: rgba(223, 184, 120, 0.78);
-      margin-top: 2px;
-    }
-
-    .meta-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 13px 10px;
-      padding-top: 15px;
-    }
-
-    .meta-val {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 11.2px;
-      font-weight: 600;
-      color: var(--cream);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .meta-val.gold { color: var(--gold-bright); }
-
-    .pulse-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 9px #4ade80;
-      animation: pulseGlow 1.5s ease-in-out infinite;
-    }
-
-    .pulse-dot.boarded {
-      background: var(--gold-bright);
-      box-shadow: 0 0 10px var(--gold-bright);
-    }
-
-    .letter-tag {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 9.8px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .letter-tag::before {
-      content: "";
-      width: 16px;
-      height: 1.5px;
-      background: linear-gradient(90deg, var(--crimson-bright), var(--gold-bright));
-    }
-
-    .letter-body {
-      position: relative;
-      z-index: 2;
-      padding-left: 15px;
-      font-size: 13.3px;
-      line-height: 1.68;
-      color: var(--text-soft);
-      user-select: text;
-    }
-
-    .letter-body::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 3px;
-      bottom: 3px;
-      width: 2px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, var(--crimson-bright), var(--gold-bright), rgba(223, 184, 120, 0.25));
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
-    }
-
-    body.pass-open .letter-body::before { transform: scaleY(1); }
-
-    .letter-body p {
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body.pass-open .letter-body p { opacity: 1; transform: translateY(0); }
-    body.pass-open .letter-body p:nth-child(1) { transition-delay: 0.22s; }
-    body.pass-open .letter-body p:nth-child(2) { transition-delay: 0.42s; }
-    body.pass-open .letter-body p:nth-child(3) { transition-delay: 0.64s; }
-    body.pass-open .letter-body p:nth-child(4) { transition-delay: 0.82s; }
-    body.pass-open .letter-body p:nth-child(5) { transition-delay: 1.00s; }
-
-    .letter-body p + p { margin-top: 10px; }
-    .letter-body strong { color: var(--cream); font-weight: 600; }
-
-    .signature {
-      position: relative;
-      z-index: 2;
-      text-align: right;
-      margin-top: 13px;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 12px;
-      color: var(--gold-bright);
-      opacity: 0;
-      transition: opacity 0.6s ease 1.15s;
-    }
-
-    body.pass-open .signature { opacity: 1; }
-
-    .baggage-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
-      padding-top: 15px;
-      border-top: 1px solid var(--gold-line);
-    }
-
-    .bag-title {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 8.6px;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .bag-title.leave { color: var(--muted); }
-
-    .bag-hint {
-      font-size: 7.6px;
-      letter-spacing: 0.04em;
-      color: rgba(255, 77, 109, 0.8);
-      text-transform: none;
-    }
-
-    .bag-items { display: flex; flex-direction: column; gap: 6px; }
-
-    .bag-pill {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 9px;
-      border-radius: 8px;
-      border: 1px solid rgba(223, 184, 120, 0.22);
-      background: rgba(223, 184, 120, 0.06);
-      color: var(--cream);
-      font-size: 11.2px;
-      line-height: 1.35;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .bag-pill:hover {
-      border-color: rgba(255, 235, 194, 0.55);
-      background: rgba(223, 184, 120, 0.14);
-      transform: translateX(2px);
-    }
-
-    .bag-pill.packed {
-      border-color: rgba(74, 222, 128, 0.5);
-      background: rgba(74, 222, 128, 0.10);
-      color: #dcfce7;
-    }
-
-    .bag-pill.leave-item {
-      border-color: rgba(255, 77, 109, 0.24);
-      background: rgba(255, 77, 109, 0.06);
-      color: #cbbdc0;
-    }
-
-    .bag-pill.leave-item:hover {
-      border-color: rgba(255, 77, 109, 0.55);
-      background: rgba(255, 77, 109, 0.14);
-    }
-
-    .bag-pill.discarded {
-      opacity: 0.42;
-      text-decoration: line-through;
-      border-style: dashed;
-      background: rgba(255, 255, 255, 0.02);
-      transform: scale(0.97);
-    }
-
-    .pill-ico {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: var(--gold-bright);
-      flex-shrink: 0;
-    }
-
-    .bag-pill.leave-item .pill-ico { color: var(--crimson-bright); }
-    .bag-pill.packed .pill-ico { color: #4ade80; }
-
-    .stub-top {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .stamp-btn {
-      position: relative;
-      width: 98px;
-      height: 98px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-      opacity: 0;
-      transform: scale(1.75) rotate(-20deg);
-    }
-
-    body.pass-open .stamp-btn {
-      animation: stampLand 0.55s cubic-bezier(0.22, 1.35, 0.36, 1) 0.55s forwards;
-    }
-
-    .stamp-btn.restamp {
-      animation: stampTap 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) forwards !important;
-    }
-
-    @keyframes stampLand {
-      0% { opacity: 0; transform: scale(1.85) rotate(-24deg); }
-      70% { opacity: 0.96; transform: scale(0.94) rotate(-10deg); }
-      100% { opacity: 0.94; transform: scale(1) rotate(-12deg); }
-    }
-
-    @keyframes stampTap {
-      0% { transform: scale(1) rotate(-12deg); opacity: 0.94; }
-      35% { transform: scale(0.84) rotate(-17deg); opacity: 1; }
-      100% { transform: scale(1) rotate(-12deg); opacity: 0.96; }
-    }
-
-    .stamp-btn svg { width: 100%; height: 100%; overflow: visible; }
-
-    .barcode-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-
-    .barcode-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 8.6px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .barcode-status { color: #4ade80; }
-
-    .barcode-stage {
-      position: relative;
-      height: 54px;
-      border-radius: 10px;
-      padding: 8px 12px;
-      border: 1px solid rgba(223, 184, 120, 0.32);
-      background: rgba(8, 5, 10, 0.72);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .barcode-bars {
-      width: 100%;
-      height: 100%;
-      opacity: 0.88;
-      background: repeating-linear-gradient(
-        90deg,
-        #ffebc2 0px, #ffebc2 2px, transparent 2px, transparent 5px,
-        #dfb878 5px, #dfb878 6px, transparent 6px, transparent 8px,
-        #ffebc2 8px, #ffebc2 11px, transparent 11px, transparent 14px,
-        #dfb878 14px, #dfb878 15px, transparent 15px, transparent 18px,
-        #ffebc2 18px, #ffebc2 22px, transparent 22px, transparent 25px,
-        #dfb878 25px, #dfb878 27px, transparent 27px, transparent 31px
-      );
-    }
-
-    .laser-line {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      width: 3px;
-      border-radius: 3px;
-      background: #ff4d6d;
-      box-shadow: 0 0 12px #ff4d6d, 0 0 24px rgba(255, 77, 109, 0.9);
-      animation: laserScan 2.6s ease-in-out infinite alternate;
+    .glow-cyan {
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.6), 0 0 20px rgba(34, 211, 238, 0.3);
     }
 
-    @keyframes laserScan {
-      0% { left: 8px; }
-      100% { left: calc(100% - 11px); }
+    /* Ticket Tear Animation */
+    .ticket-container {
+      perspective: 1000px;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    .barcode-serial {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 9.5px;
-      letter-spacing: 0.16em;
-      color: var(--muted);
-      text-align: center;
+    .ticket-stub-torn {
+      animation: tearAway 1.2s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
-
-    .btn-board-now {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 235, 194, 0.72);
-      background: linear-gradient(135deg, rgba(216, 29, 66, 0.74) 0%, rgba(224, 98, 66, 0.64) 52%, rgba(223, 184, 120, 0.46) 100%);
-      color: #fffbf4;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 10px 26px rgba(216, 29, 66, 0.3);
-      transition: transform 0.2s ease, filter 0.2s ease, background 0.35s ease, border-color 0.35s ease;
+    .ticket-main-torn {
+      animation: fadeShift 1.2s forwards ease-in-out;
     }
 
-    .btn-board-now:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    .btn-board-now:active { transform: scale(0.98); }
-
-    .btn-board-now.boarded {
-      border-color: rgba(74, 222, 128, 0.65);
-      background: linear-gradient(135deg, rgba(22, 101, 52, 0.75), rgba(223, 184, 120, 0.32));
-      color: #ecfdf5;
-      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.24);
+    @keyframes tearAway {
+      0% { transform: translateY(0) rotate(0); opacity: 1; filter: brightness(1); }
+      30% { transform: translateY(25px) rotate(3deg); opacity: 0.9; }
+      100% { transform: translateY(250px) rotate(12deg); opacity: 0; filter: blur(3px) brightness(0.5); }
     }
-
-    .stub-footer-note {
-      position: relative;
-      z-index: 2;
-      margin-top: 10px;
-      text-align: center;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 9px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
+    @keyframes fadeShift {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-40px) scale(0.92); opacity: 0; filter: blur(4px); pointer-events: none; }
     }
 
-    .modal-footer {
-      margin-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+    /* Floating Lanterns / Items */
+    .lantern-card {
+      background: rgba(13, 18, 33, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.15), inset 0 0 20px rgba(245, 158, 11, 0.1);
+      backdrop-filter: blur(12px);
     }
 
-    .btn-ghost {
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(223, 184, 120, 0.36);
-      background: rgba(15, 9, 16, 0.84);
-      color: var(--gold-bright);
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    /* Perforated Divider line */
+    .perforated-line {
+      background-image: linear-gradient(to right, transparent 40%, rgba(212, 175, 55, 0.5) 40%, rgba(212, 175, 55, 0.5) 60%, transparent 60%);
+      background-size: 14px 2px;
+      background-repeat: repeat-x;
     }
 
-    .btn-ghost:hover {
-      background: rgba(230, 33, 69, 0.28);
-      border-color: var(--gold-bright);
+    /* Custom Input */
+    .glass-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
     }
-
-    .btn-ghost:active { transform: scale(0.96); }
-
-    #toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(14px);
-      z-index: 80;
-      padding: 8px 15px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 235, 194, 0.5);
-      background: rgba(18, 10, 16, 0.92);
-      color: var(--gold-bright);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      white-space: nowrap;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #f59e0b;
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
     }
 
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    /* Pulse animations */
+    .pulse-gold {
+      animation: goldPulse 2s infinite alternate;
     }
-
-    @media (max-width: 460px) {
-      #skyTribute { top: 15%; }
-      .hud-brand span:last-child { display: none; }
-      .hud-btn { padding: 6px 8px; font-size: 9.5px; }
-      .hud-btn .lbl-hide-sm { display: none; }
-      .ticket-part { padding: 18px 18px; }
-      .route-year { font-size: 24px; }
-      .baggage-grid { grid-template-columns: 1fr; gap: 11px; }
-      .stub-top {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-      }
-      .barcode-panel { width: 100%; }
+    @keyframes goldPulse {
+      0% { box-shadow: 0 0 5px rgba(245, 158, 11, 0.3); border-color: rgba(245, 158, 11, 0.4); }
+      100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.6); border-color: rgba(245, 158, 11, 0.8); }
     }
   </style>
 </head>
-<body>
-  <!-- FULL-SCREEN CINEMATIC SKY: STARS, COMETS, PLANE, FIREWORKS, CITY & BRIDGE -->
-  <div id="skyStage" aria-label="Langit Malam Kota, Jembatan, Komet, Pesawat, dan Kembang Api 2027">
-    <canvas id="fxCanvas"></canvas>
-  </div>
+<body class="relative min-h-screen text-white flex flex-col items-center justify-center p-4">
 
-  <!-- FESTIVE ALIVE SKY TRIBUTE BANNER (SYNCED WITH CONSTELLATION SPARKS) -->
-  <div id="skyTribute" aria-live="polite">
-    <div class="tribute-wrap">
-      <div class="tribute-kicker">✦ SELAMAT TAHUN BARU ✦</div>
-      <div class="tribute-year">2027</div>
-      <div class="tribute-name-row">
-        <span class="tribute-star">✦</span>
-        <span class="tribute-name" id="tributeName">TEMAN</span>
-        <span class="tribute-star">✦</span>
-      </div>
-      <div class="tribute-from">— FROM SOMEPEOPLE —</div>
-    </div>
-  </div>
+  <!-- Background Canvas for Fireworks & Floating Lanterns -->
+  <canvas id="canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-  <!-- TOP FLOATING HUD -->
-  <header class="hud-top">
-    <div class="hud-brand">
-      <span class="hud-dot"></span>
-      <span id="hudBrandText">FLIGHT NY-2027</span>
-    </div>
-    <div class="hud-actions">
-      <button type="button" class="hud-btn music-on" id="musicBtn" title="Musik Latar (Lilin-Lilin Kecil)">🎵 <span class="lbl-hide-sm">Musik</span></button>
-      <button type="button" class="hud-btn" id="soundBtn" title="Efek Suara Kembang Api">🔊 <span class="lbl-hide-sm">SFX</span></button>
-      <button type="button" class="hud-btn" id="tributeBtn" title="Nyalakan Ucapan 2027 Meriah">✨ 2027</button>
-      <button type="button" class="hud-btn" id="salvoBtn" title="Tembakkan Salvo Besar">🎆 <span class="lbl-hide-sm">Salvo</span></button>
-      <button type="button" class="hud-btn gold-cta" id="togglePassBtn">🎫 Tiket</button>
-    </div>
-  </header>
+  <!-- Ambient Audio -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="lilin-kecil.mp3" type="audio/mpeg">
+  </audio>
 
-  <!-- BOTTOM FLOATING DOCK -->
-  <div class="bottom-dock">
-    <div class="tap-hint" id="tapHint">Ketuk langit di mana saja untuk menembakkan kembang api ✦</div>
-    <button type="button" class="open-pass-pill" id="openPassDockBtn">
-      <span>🎫</span>
-      <span id="dockBtnText">Buka Boarding Pass 2027</span>
-      <span>✈</span>
+  <!-- Control Buttons (Floating Top-Right) -->
+  <div class="absolute top-4 right-4 z-50 flex items-center gap-3">
+    <button id="muteBtn" class="hidden w-10 h-10 rounded-full bg-black/40 border border-amber-500/40 flex items-center justify-center text-amber-400 hover:bg-amber-500/20 transition duration-300">
+      <i id="muteIcon" class="fa-solid fa-volume-high"></i>
     </button>
   </div>
 
-  <!-- STAGE 1: CHECK-IN GATE OVERLAY -->
-  <div id="gateOverlay" role="dialog" aria-modal="true" aria-label="Check-In Boarding Pass 2027">
-    <div class="gate-card">
-      <div class="gate-eyebrow">Flight NY-2027 • Royal Crimson Gala</div>
-      <div class="radar-wrap" aria-hidden="true">
-        <div class="radar-ring"></div>
-        <div class="radar-ring inner"></div>
-        <svg viewBox="0 0 24 24">
-          <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-        </svg>
-      </div>
-      <h1 class="gate-title">Boarding Pass 2027</h1>
-      <p class="gate-sub">Dari: somepeople</p>
+  <!-- SCREEN 1: Check-in / Input Nama -->
+  <div id="screenCheckIn" class="w-full max-w-md bg-slate-950/80 border border-slate-800 rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-2xl z-10 transition-all duration-500 flex flex-col items-center">
+    <div class="w-16 h-16 bg-gradient-to-tr from-amber-500 to-yellow-300 rounded-2xl flex items-center justify-center text-slate-950 text-2xl font-bold mb-5 shadow-lg shadow-amber-500/20">
+      <i class="fa-solid fa-plane-departure animate-bounce"></i>
+    </div>
+    
+    <span class="text-xs tracking-[0.25em] text-amber-400 font-semibold uppercase mb-1">Gate 2027 • Boarding</span>
+    <h1 class="serif-title text-3xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 mb-2">
+      Penerbangan Menuju 2027
+    </h1>
+    <p class="text-xs text-slate-400 text-center mb-8 px-4 leading-relaxed">
+      Persiapkan boarding pass spesialmu. Siapa namamu atau nama kalian?
+    </p>
 
-      <div class="countdown-box" id="countdownBox">
-        <div class="countdown-label">Menuju Lepas Landas 2027 (WIB)</div>
-        <div class="countdown-grid">
-          <div class="cd-item"><span class="cd-num" id="cdDays">00</span><span class="cd-unit">Hari</span></div>
-          <div class="cd-item"><span class="cd-num" id="cdHours">00</span><span class="cd-unit">Jam</span></div>
-          <div class="cd-item"><span class="cd-num" id="cdMins">00</span><span class="cd-unit">Menit</span></div>
-          <div class="cd-item"><span class="cd-num" id="cdSecs">00</span><span class="cd-unit">Detik</span></div>
+    <div class="w-full space-y-4">
+      <div>
+        <label class="text-[11px] font-semibold text-amber-500/80 uppercase tracking-wider block mb-1.5 ml-1">Nama Penumpang</label>
+        <input type="text" id="passengerName" placeholder="Ketik namamu di sini..." maxlength="25" 
+          class="w-full px-4 py-3.5 rounded-xl glass-input text-white text-sm focus:outline-none placeholder-slate-500 text-center font-medium">
+      </div>
+
+      <button id="btnCheckIn" class="w-full py-4 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 hover:from-amber-600 hover:to-amber-500 text-slate-950 font-bold rounded-xl shadow-lg shadow-amber-500/30 transition duration-300 transform active:scale-95 flex items-center justify-center gap-2">
+        <span>AMBIL TIKET BOARDING</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </button>
+    </div>
+
+    <div class="mt-8 flex items-center gap-2 text-[11px] text-slate-500 bg-slate-900/50 px-3 py-1.5 rounded-full">
+      <i class="fa-solid fa-headphones text-amber-500/70"></i>
+      <span>Gunakan earphone untuk mendengarkan lagu 🎵</span>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Boarding Pass Ticket -->
+  <div id="screenTicket" class="hidden w-full max-w-md z-10 transition-all duration-500 flex flex-col items-center">
+    
+    <div class="text-center mb-4">
+      <p class="text-xs text-amber-400/80 font-semibold tracking-[0.2em] uppercase">FIRST CLASS BOARDING PASS</p>
+      <p class="text-[10px] text-slate-400">Tekan/Tarik bagian bawah untuk menyobek tiket ✂️</p>
+    </div>
+
+    <!-- Ticket Wrapper -->
+    <div id="ticketContainer" class="ticket-container w-full bg-[#0d1222] border border-amber-500/30 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      
+      <!-- Upper / Main Pass -->
+      <div id="ticketMain" class="p-5 md:p-6 relative bg-gradient-to-b from-[#0d1222] to-[#0f162a]">
+        <!-- Decorative Airport Header -->
+        <div class="flex justify-between items-center border-b border-slate-800/60 pb-3 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-amber-400 tracking-wider">AERO NEWYEAR 2027</span>
+          </div>
+          <span class="text-[9px] text-mono bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/20">FIRST CLASS</span>
+        </div>
+
+        <!-- From -> To Flight Path -->
+        <div class="flex justify-between items-center my-4">
+          <div class="text-left">
+            <span class="text-[10px] tracking-wider text-slate-400 block">DEPART FROM</span>
+            <span class="text-2xl font-extrabold text-white text-mono">2026</span>
+            <span class="text-[9px] text-slate-400 block mt-0.5">Kenangan & Pembelajaran</span>
+          </div>
+          <div class="flex flex-col items-center flex-1 px-4 relative">
+            <div class="w-full border-t border-dashed border-amber-500/40 relative">
+              <i class="fa-solid fa-plane text-amber-400 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-xs"></i>
+            </div>
+            <span class="text-[9px] text-amber-400/80 font-semibold tracking-widest mt-2">FLIGHT NY-2027</span>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] tracking-wider text-amber-400 block">DESTINATION</span>
+            <span class="text-2xl font-extrabold text-amber-400 text-mono glow-gold">2027</span>
+            <span class="text-[9px] text-amber-400/80 block mt-0.5">Harapan & Kebahagiaan</span>
+          </div>
+        </div>
+
+        <!-- Passenger Details Grid -->
+        <div class="grid grid-cols-2 gap-y-3 gap-x-4 border-t border-b border-slate-800/60 py-3.5 my-4">
+          <div>
+            <span class="text-[9px] text-slate-500 uppercase block">Passenger</span>
+            <span id="ticketName" class="text-sm font-bold text-white truncate block">VANSA / EVERYONE</span>
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-500 uppercase block">Boarding Time</span>
+            <span class="text-sm font-bold text-amber-400 text-mono block">00:00 • 01 JAN 2027</span>
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-500 uppercase block">Gate</span>
+            <span class="text-sm font-bold text-white text-mono block">2027-A</span>
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-500 uppercase block">Seat / Class</span>
+            <span class="text-sm font-bold text-white text-mono block">01A / SUITE</span>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center text-[10px] text-slate-400">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>READY TO BOARD</span>
+          </div>
+          <span class="text-mono tracking-wider">PNR: NY2027-OK</span>
         </div>
       </div>
 
-      <form id="checkInForm" class="checkin-form" novalidate>
-        <div class="name-input-wrap">
-          <label class="name-input-label" for="guestNameInput">Ketik Nama Kamu untuk Check-In</label>
-          <input
-            type="text"
-            id="guestNameInput"
-            class="name-input"
-            placeholder="Ketik namamu di sini..."
-            maxlength="22"
-            autocomplete="given-name"
-            autocapitalize="words"
-            spellcheck="false"
-            required
-          />
-          <div class="name-error" id="nameError" aria-live="polite"></div>
+      <!-- Perforated Line & Notch -->
+      <div class="relative h-4 bg-[#0f162a] flex items-center overflow-visible">
+        <div class="absolute -left-3 w-6 h-6 rounded-full bg-[#03050c] border-r border-amber-500/30"></div>
+        <div class="absolute -right-3 w-6 h-6 rounded-full bg-[#03050c] border-l border-amber-500/30"></div>
+        <div class="w-full perforated-line"></div>
+      </div>
+
+      <!-- Tearable Ticket Stub (Bottom) -->
+      <div id="ticketStub" class="p-5 bg-gradient-to-b from-[#11172b] to-[#0a0d1a] border-t border-amber-500/10 cursor-pointer active:scale-98 transition duration-200 select-none relative group">
+        <div class="absolute inset-0 bg-amber-500/5 group-hover:bg-amber-500/10 transition pointer-events-none"></div>
+        
+        <div class="flex flex-col items-center justify-center text-center py-2">
+          <div class="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-2 group-hover:scale-110 transition pulse-gold">
+            <i class="fa-solid fa-scissors text-sm"></i>
+          </div>
+          <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">SOBEK TIKET DI SINI</span>
+          <p class="text-[10px] text-slate-400 mt-1">Sentuh / Tarik untuk Lepas Landas & Terbangkan Harapan</p>
+          
+          <div class="w-full max-w-[160px] h-6 mt-3 opacity-60 overflow-hidden flex items-center justify-center">
+            <div class="text-mono text-[8px] tracking-[0.3em] text-slate-400">|||| | ||| ||||| || ||||</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCREEN 3: LENTERA HARAPAN (The Lantern Box) -->
+  <div id="screenLantern" class="hidden w-full max-w-md z-10 transition-all duration-500">
+    <div class="lantern-card rounded-3xl p-6 md:p-8 flex flex-col items-center">
+      
+      <!-- Lantern Icon with Floating Glow effect -->
+      <div class="relative w-24 h-24 mb-4 flex items-center justify-center">
+        <!-- Pulse Glow Rings -->
+        <div class="absolute inset-0 rounded-full bg-amber-500/10 animate-ping"></div>
+        <div class="absolute inset-2 rounded-full bg-yellow-500/20 animate-pulse"></div>
+        <!-- Lantern Artwork -->
+        <div class="z-10 text-amber-400 text-5xl drop-shadow-[0_0_15px_rgba(245,158,11,0.8)]">
+          <i class="fa-solid fa-lightbulb animate-bounce" style="animation-duration: 3s;"></i>
+        </div>
+      </div>
+
+      <span class="text-xs font-semibold text-amber-400 tracking-[0.25em] uppercase mb-1">✨ Lentera Harapan 2027 ✨</span>
+      <h2 class="serif-title text-2xl font-bold text-center text-white mb-2">Terbangkan Doa & Harapanmu</h2>
+      <p class="text-xs text-slate-300 text-center mb-6 leading-relaxed max-w-sm">
+        Tuliskan harapan, impian, atau apa pun yang ingin kamu wujudkan di tahun 2027. Lentera ini akan melambung tinggi ke langit malam.
+      </p>
+
+      <div class="w-full space-y-4">
+        <div>
+          <label class="text-[10px] font-semibold text-amber-500 uppercase tracking-wider block mb-1.5 ml-1">Harapan / Doamu untuk 2027</label>
+          <textarea id="wishText" rows="3" placeholder="Semoga di tahun 2027 aku..." 
+            class="w-full p-4 rounded-xl glass-input text-white text-sm focus:outline-none placeholder-slate-500 leading-relaxed resize-none"></textarea>
         </div>
 
-        <button type="submit" class="btn-launch" id="checkInBtn">
-          ✦ Check-In &amp; Nyalakan 2027
+        <button id="btnFlyLantern" class="w-full py-4 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 hover:from-amber-600 hover:to-amber-500 text-slate-950 font-bold rounded-xl shadow-lg shadow-amber-500/40 transition duration-300 transform active:scale-95 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-fire-flame-curved text-sm text-amber-950"></i>
+          <span>TERBANGKAN HARAPAN ✨</span>
         </button>
-      </form>
-      <div class="gate-note">Masukkan namamu dulu untuk menyalakan kembang api di atas kota</div>
-    </div>
-  </div>
+      </div>
 
-  <!-- STAGE 2: ULTRA-ALIVE BOARDING PASS MODAL (KONSEP 1 + IDE 1) -->
-  <div id="passModal" role="dialog" aria-modal="true" aria-label="Boarding Pass Menuju 2027">
-    <div class="modal-inner">
-      <article class="ticket idle-float" id="ticketCard">
-
-        <!-- TOP TICKET SECTION -->
-        <section class="ticket-part ticket-top">
-          <canvas class="ticket-sky-canvas" id="ticketSkyCanvas"></canvas>
-
-          <header class="header-row">
-            <div class="brand">
-              <div class="brand-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-                </svg>
-              </div>
-              <div>
-                <div class="brand-title">New Year Express</div>
-                <div class="brand-sub">Special Friendship Edition</div>
-              </div>
-            </div>
-            <div class="flight-badge">
-              <div class="flight-code" data-flap="NY-2027">NY-2027</div>
-              <div class="live-clock" id="liveClockWib">--:--:-- WIB</div>
-            </div>
-          </header>
-
-          <div class="pax-row">
-            <div>
-              <div class="label">Passenger</div>
-              <div class="pax-name" id="paxNameEl" data-flap="GUEST">GUEST</div>
-            </div>
-            <div>
-              <div class="label">From</div>
-              <div class="pax-from" data-flap="somepeople">somepeople</div>
-            </div>
-          </div>
-
-          <div class="route-row">
-            <div class="route-endpoint">
-              <div class="route-year">2026</div>
-              <div class="route-desc">Memories &amp; Lessons</div>
-            </div>
-
-            <div class="route-track" aria-hidden="true">
-              <svg class="route-svg" viewBox="0 0 140 34" preserveAspectRatio="none">
-                <path d="M 6 24 Q 70 1 134 24" fill="none" stroke="rgba(223,184,120,0.22)" stroke-width="1.5"/>
-                <path class="route-arc-flow" d="M 6 24 Q 70 1 134 24" fill="none" stroke="#ffebc2" stroke-width="1.4"/>
-                <circle cx="6" cy="24" r="2.8" fill="#dfb878"/>
-                <circle cx="134" cy="24" r="3" fill="#ff4d6d"/>
-                <circle class="route-beacon" cx="134" cy="24" r="3" fill="none" stroke="#ff4d6d" stroke-width="1.2"/>
-              </svg>
-              <div class="route-plane-wrap">
-                <svg class="route-plane" id="routePlane" viewBox="0 0 24 24">
-                  <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-                </svg>
-              </div>
-              <div class="route-telemetry" id="routeTelemetry">EN ROUTE • 0%</div>
-            </div>
-
-            <div class="route-endpoint right">
-              <div class="route-year next">2027</div>
-              <div class="route-desc">New Beginnings</div>
-            </div>
-          </div>
-
-          <div class="meta-grid">
-            <div>
-              <div class="label">Date</div>
-              <div class="meta-val" data-flap="31 DEC 2026">31 DEC 2026</div>
-            </div>
-            <div>
-              <div class="label">Boarding</div>
-              <div class="meta-val" data-flap="23:59 WIB">23:59 WIB</div>
-            </div>
-            <div>
-              <div class="label">Gate</div>
-              <div class="meta-val" data-flap="DEC-31">DEC-31</div>
-            </div>
-            <div>
-              <div class="label">Seat</div>
-              <div class="meta-val" data-flap="01A">01A</div>
-            </div>
-            <div>
-              <div class="label">Class</div>
-              <div class="meta-val" data-flap="VIP FRIEND">VIP FRIEND</div>
-            </div>
-            <div>
-              <div class="label">Status</div>
-              <div class="meta-val gold"><span class="pulse-dot" id="statusDot"></span><span id="statusText">ON TIME</span></div>
-            </div>
-          </div>
-        </section>
-
-        <div class="tear-line" aria-hidden="true"></div>
-
-        <!-- MIDDLE SECTION: FRIENDLY LETTER & INTERACTIVE BAGGAGE -->
-        <section class="ticket-part ticket-mid">
-          <div class="letter-tag">Catatan Penerbangan</div>
-          <div class="letter-body">
-            <p><strong>Selamat bersiap masuk ke tahun 2027, <span id="letterGuestName">Teman</span>!</strong></p>
-            <p>
-              Pengumuman penting sebelum lepas landas: <strong>deadline gamonnya udah resmi selesai di 2026 ya.</strong>
-              Masa lalu cukup ditinggal saja di tahun lama, jangan ikut dibawa masuk ke 2027.
-            </p>
-            <p>
-              Tapi kalau memang masih ngeyel mau bawa masa lalu itu ke 2027, ya sudah—<strong>semoga kuat-kuat deh hatinya.</strong>
-              Hati-hati saja, perjalanan jauh dengan bagasi kenangan lama itu berat.
-            </p>
-            <p>
-              Terima kasih sudah bertahan dan melewati semua cerita sepanjang 2026 kemarin.
-              Di 2027 nanti, semoga semua urusan dan rencanamu dipermudah, selalu diberi kesehatan, dan hal-hal baik datang tanpa bikin kamu kelelahan.
-            </p>
-            <p>Jalanin pelan-pelan saja, nggak perlu terburu-buru. Selamat tahun baru 2027!</p>
-          </div>
-          <div class="signature">— somepeople</div>
-
-          <div class="baggage-grid">
-            <div>
-              <div class="bag-title">
-                <span>Baggage Allowed</span>
-                <span class="bag-hint" style="color:rgba(223,184,120,0.75);">ketuk bawa</span>
-              </div>
-              <div class="bag-items">
-                <button type="button" class="bag-pill allow-item">
-                  <span class="pill-ico">✦</span>
-                  <span>Kesehatan &amp; hati yang lega</span>
-                </button>
-                <button type="button" class="bag-pill allow-item">
-                  <span class="pill-ico">✦</span>
-                  <span>Hal baik &amp; peluang baru</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <div class="bag-title leave">
-                <span>Leave Behind (2026)</span>
-                <span class="bag-hint">ketuk buang</span>
-              </div>
-              <div class="bag-items">
-                <button type="button" class="bag-pill leave-item" data-toast="✦ Deadline gamon selesai — masa lalu resmi ditinggal di 2026!">
-                  <span class="pill-ico">×</span>
-                  <span>Masa lalu &amp; status gamon</span>
-                </button>
-                <button type="button" class="bag-pill leave-item" data-toast="✦ Capek &amp; overthinking ditinggal — lanjut 2027 lebih ringan!">
-                  <span class="pill-ico">×</span>
-                  <span>Capek &amp; overthinking</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div class="tear-line" id="lowerTearLine" aria-hidden="true"></div>
-
-        <!-- LOWER STUB: INTERACTIVE STAMP + LASER BARCODE + DETACHABLE BOARDING ACTION -->
-        <div class="stub-detach-wrap" id="stubDetachWrap">
-          <section class="ticket-part ticket-stub">
-            <div class="stub-top">
-              <button type="button" class="stamp-btn" id="stampBtn" title="Ketuk stempel" aria-label="Stempel Passport Control Approved 2027">
-                <svg viewBox="0 0 120 120">
-                  <defs>
-                    <path id="stampTopArc" d="M 18,60 A 42,42 0 1,1 102,60"/>
-                    <path id="stampBotArc" d="M 102,60 A 42,42 0 1,1 18,60"/>
-                  </defs>
-                  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(223,184,120,0.82)" stroke-width="2"/>
-                  <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,77,109,0.56)" stroke-width="1" stroke-dasharray="3 3"/>
-                  <circle cx="60" cy="60" r="31" fill="rgba(230,33,69,0.12)" stroke="rgba(223,184,120,0.62)" stroke-width="1"/>
-                  <text font-family="JetBrains Mono, monospace" font-size="8.1" font-weight="600" letter-spacing="1.8" fill="#dfb878">
-                    <textPath href="#stampTopArc" startOffset="50%" text-anchor="middle">PASSPORT CONTROL</textPath>
-                  </text>
-                  <text font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600" letter-spacing="1.1" fill="#dfb878">
-                    <textPath href="#stampBotArc" startOffset="50%" text-anchor="middle">FRIENDSHIP FLIGHT</textPath>
-                  </text>
-                  <text x="60" y="56" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="10.2" font-weight="700" letter-spacing="1.2" fill="#ffebc2" id="stampMainTxt">APPROVED</text>
-                  <text x="60" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="1.6" fill="#ff5c7a">2027</text>
-                </svg>
-              </button>
-
-              <div class="barcode-panel">
-                <div class="barcode-meta">
-                  <span>BOARDING PASS CODE</span>
-                  <span class="barcode-status" id="barcodeStatus">● READY</span>
-                </div>
-                <div class="barcode-stage" aria-hidden="true">
-                  <div class="barcode-bars"></div>
-                  <div class="laser-line"></div>
-                </div>
-                <div class="barcode-serial" id="barcodeSerialEl">NY-2027 • SEAT 01A</div>
-              </div>
-            </div>
-
-            <button type="button" class="btn-board-now" id="boardNowBtn">
-              <span>✈</span>
-              <span id="boardNowLabel">Sobek &amp; Validasi Boarding 2027</span>
-            </button>
-            <div class="stub-footer-note">Ketuk stempel, bagasi, atau tombol validasi di atas</div>
-          </section>
-        </div>
-      </article>
-
-      <div class="modal-footer">
-        <button type="button" class="btn-ghost" id="closePassBtn">✦ Kembali ke Langit Kembang Api</button>
-        <button type="button" class="btn-ghost" id="salvoFromModalBtn">🎆 Tembak Salvo</button>
-        <button type="button" class="btn-ghost" id="changeNameBtn">✏ Ganti Nama</button>
+      <div class="mt-6 text-center">
+        <p class="text-[10px] text-slate-500">Merasakan ketenangan diiringi lagu <span class="text-amber-400/80 italic font-medium">Lilin-Lilin Kecil</span></p>
       </div>
     </div>
   </div>
 
-  <!-- MUSIK LATAR: otomatis memutar lilin-kecil.mp3 jika diunggah ke folder repo GitHub -->
-  <audio id="bgmAudio" loop preload="auto" playsinline>
-    <source src="lilin-kecil.mp3" type="audio/mpeg" />
-    <source src="lilin-lilin-kecil.mp3" type="audio/mpeg" />
+  <!-- SCREEN 4: DISPLAY / GRAND FINALE CARD -->
+  <div id="screenFinale" class="hidden w-full max-w-md z-10 transition-all duration-700 transform scale-95 opacity-0">
+    <div class="bg-slate-950/75 border border-amber-500/30 rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-2xl text-center relative overflow-hidden">
+      
+      <!-- Sparkle/Glow background element -->
+      <div class="absolute -top-24 -left-24 w-48 h-48 bg-amber-500/10 blur-3xl rounded-full"></div>
+      <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-cyan-500/10 blur-3xl rounded-full"></div>
+
+      <div class="w-14 h-14 bg-amber-500/10 border border-amber-500/30 rounded-full flex items-center justify-center text-amber-400 text-xl mx-auto mb-4">
+        <i class="fa-solid fa-plane-arrival"></i>
+      </div>
+
+      <p class="text-xs font-semibold text-amber-400 tracking-[0.25em] uppercase mb-1">HAPPY NEW YEAR 2027</p>
+      <h1 class="serif-title text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 mb-2 glow-gold">
+        Selamat Tahun Baru 2027!
+      </h1>
+      
+      <p id="finaleGreet" class="text-sm font-semibold text-white mb-6">Untuk <span id="finaleName" class="text-amber-400 font-bold">Kamu</span></p>
+
+      <div class="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 mb-6 text-left relative">
+        <span class="text-[9px] uppercase tracking-wider text-amber-500 font-bold block mb-1">Harapanmu yang Terbang ke Langit:</span>
+        <p id="finaleWishDisplay" class="text-xs text-slate-200 leading-relaxed italic">
+          "Semoga di tahun 2027 ini semua mimpi baik terwujud, penuh kedamaian, dan bahagia selalu."
+        </p>
+        <div class="flex justify-between items-center mt-3 pt-2.5 border-t border-slate-800/60 text-[9px] text-slate-400">
+          <span>BOARDED • TIKET NY2027</span>
+          <span class="text-amber-400/80 font-semibold"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> STATUS: LANDED</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed mb-6 px-2">
+        "Seperti lilin kecil yang sanggup menerangi kegelapan, semoga harapanmu malam ini menjadi cahaya indah di sepanjang tahun 2027."
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button id="btnFlyAnother" class="flex-1 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-xl shadow-lg shadow-amber-500/20 transition duration-300 flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-fire-flame-curved"></i>
+          <span>Terbangkan Harapan Lain</span>
+        </button>
+        <button id="btnPlayMusicToggle" class="py-3 px-4 bg-slate-900 border border-slate-700 hover:border-amber-500/40 text-slate-300 text-xs font-bold rounded-xl transition duration-300 flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-music text-amber-400"></i>
+          <span>Musik</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Audio Tear Sound Effect -->
+  <audio id="tearSound" preload="auto">
+    <source src="https://assets.mixkit.co/active_storage/sfx/2042/2042-84.wav" type="audio/wav">
   </audio>
 
-  <div id="toast" role="status" aria-live="polite"></div>
-
+  <!-- JS Code -->
   <script>
-    (function () {
-      // ============================================================
-      // 1. LIVE WIB CLOCK & COUNTDOWN TO 1 JAN 2027 (00:00 WIB)
-      // ============================================================
-      const targetTime = new Date('2027-01-01T00:00:00+07:00').getTime();
-      const cdBox = document.getElementById('countdownBox');
-      const elDays = document.getElementById('cdDays');
-      const elHours = document.getElementById('cdHours');
-      const elMins = document.getElementById('cdMins');
-      const elSecs = document.getElementById('cdSecs');
-      const liveClockEl = document.getElementById('liveClockWib');
+    // Elements
+    const bgAudio = document.getElementById('bgAudio');
+    const tearSound = document.getElementById('tearSound');
+    const muteBtn = document.getElementById('muteBtn');
+    const muteIcon = document.getElementById('muteIcon');
 
-      function pad2(num) {
-        return String(Math.max(0, num)).padStart(2, '0');
+    const screenCheckIn = document.getElementById('screenCheckIn');
+    const screenTicket = document.getElementById('screenTicket');
+    const screenLantern = document.getElementById('screenLantern');
+    const screenFinale = document.getElementById('screenFinale');
+
+    const btnCheckIn = document.getElementById('btnCheckIn');
+    const passengerNameInput = document.getElementById('passengerName');
+    const ticketName = document.getElementById('ticketName');
+    const ticketContainer = document.getElementById('ticketContainer');
+    const ticketStub = document.getElementById('ticketStub');
+    const ticketMain = document.getElementById('ticketMain');
+
+    const wishText = document.getElementById('wishText');
+    const btnFlyLantern = document.getElementById('btnFlyLantern');
+    const finaleName = document.getElementById('finaleName');
+    const finaleWishDisplay = document.getElementById('finaleWishDisplay');
+    const btnFlyAnother = document.getElementById('btnFlyAnother');
+    const btnPlayMusicToggle = document.getElementById('btnPlayMusicToggle');
+
+    let passengerName = "EVERYONE";
+    let isMuted = false;
+
+    // Canvas Setup for Fireworks & Lanterns
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    // Particle & Lantern classes
+    class Sparkle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.012;
+        this.gravity = 0.06;
       }
-
-      function updateTimeDisplays() {
-        const now = Date.now();
-        const diff = targetTime - now;
-        if (diff <= 0) {
-          if (cdBox && !cdBox.dataset.done) {
-            cdBox.dataset.done = '1';
-            cdBox.innerHTML = '<div class="cd-ready">WELCOME TO 2027 • READY FOR TAKEOFF</div>';
-          }
-        } else {
-          if (elDays) elDays.textContent = pad2(Math.floor(diff / 86400000));
-          if (elHours) elHours.textContent = pad2(Math.floor((diff % 86400000) / 3600000));
-          if (elMins) elMins.textContent = pad2(Math.floor((diff % 3600000) / 60000));
-          if (elSecs) elSecs.textContent = pad2(Math.floor((diff % 60000) / 1000));
-        }
-
-        if (liveClockEl) {
-          const wib = new Date(now + 7 * 3600000);
-          liveClockEl.textContent =
-            pad2(wib.getUTCHours()) + ':' +
-            pad2(wib.getUTCMinutes()) + ':' +
-            pad2(wib.getUTCSeconds()) + ' WIB';
-        }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += this.gravity;
+        this.alpha -= this.decay;
       }
-      updateTimeDisplays();
-      setInterval(updateTimeDisplays, 1000);
-
-      const toastEl = document.getElementById('toast');
-      let toastTimer = null;
-      function showToast(msg) {
-        if (!toastEl) return;
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toastEl.classList.remove('show');
-        }, 2400);
-      }
-
-      // ============================================================
-      // 2. SYNTHESIZED WEB AUDIO ENGINE (FIREWORKS + CHIMES + CLICKS)
-      // ============================================================
-      let audioCtx = null;
-      let noiseBuffer = null;
-      let fireworkSfxGain = null;
-      let sfxCompressor = null;
-      let soundEnabled = true;
-
-      // Auto-ducking levels: pelan saat musik nyala, besar & megah saat musik mati
-      const FW_VOL_WITH_MUSIC = 0.24;
-      const FW_VOL_NO_MUSIC = 1.35;
-      const BGM_MAX_VOL = 0.72;
-
-      function isMusicCurrentlyActive() {
-        if (!musicEnabled) return false;
-        if (musicMode === 'synth' && synthTimer !== null) return true;
-        if (bgmAudio && !bgmAudio.paused && !bgmAudio.ended) return true;
-        return musicMode === 'mp3' || musicMode === 'pending';
-      }
-
-      function updateFireworkMix(immediate) {
-        if (!audioCtx || !fireworkSfxGain) return;
-        try {
-          const target = isMusicCurrentlyActive() ? FW_VOL_WITH_MUSIC : FW_VOL_NO_MUSIC;
-          const t = audioCtx.currentTime;
-          fireworkSfxGain.gain.cancelScheduledValues(t);
-          if (immediate) {
-            fireworkSfxGain.gain.setValueAtTime(target, t);
-          } else {
-            fireworkSfxGain.gain.setTargetAtTime(target, t, 0.14);
-          }
-        } catch (e) {}
-      }
-
-      function getFireworkDest() {
-        return fireworkSfxGain || (audioCtx ? audioCtx.destination : null);
-      }
-
-      function initAudio() {
-        try {
-          if (!audioCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            audioCtx = new AC();
-            const len = audioCtx.sampleRate * 2;
-            noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-            const data = noiseBuffer.getChannelData(0);
-            for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-
-            fireworkSfxGain = audioCtx.createGain();
-            fireworkSfxGain.gain.value = musicEnabled ? FW_VOL_WITH_MUSIC : FW_VOL_NO_MUSIC;
-
-            if (typeof audioCtx.createDynamicsCompressor === 'function') {
-              sfxCompressor = audioCtx.createDynamicsCompressor();
-              sfxCompressor.threshold.value = -14;
-              sfxCompressor.knee.value = 18;
-              sfxCompressor.ratio.value = 4;
-              sfxCompressor.attack.value = 0.004;
-              sfxCompressor.release.value = 0.22;
-              fireworkSfxGain.connect(sfxCompressor);
-              sfxCompressor.connect(audioCtx.destination);
-            } else {
-              fireworkSfxGain.connect(audioCtx.destination);
-            }
-          }
-          if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(function () {});
-          }
-          updateFireworkMix(false);
-        } catch (err) {
-          soundEnabled = false;
-        }
-      }
-
-      function playWhoosh() {
-        if (!soundEnabled || !audioCtx || !noiseBuffer) return;
-        try {
-          const t = audioCtx.currentTime;
-          const src = audioCtx.createBufferSource();
-          src.buffer = noiseBuffer;
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'bandpass';
-          filter.frequency.setValueAtTime(520, t);
-          filter.frequency.exponentialRampToValueAtTime(2050, t + 0.5);
-          filter.Q.value = 3.2;
-          const gain = audioCtx.createGain();
-          gain.gain.setValueAtTime(0.001, t);
-          gain.gain.linearRampToValueAtTime(0.044, t + 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.56);
-          src.connect(filter);
-          filter.connect(gain);
-          gain.connect(getFireworkDest());
-          src.start(t);
-          src.stop(t + 0.6);
-        } catch (e) {}
-      }
-
-      function playBoom(power) {
-        if (!soundEnabled || !audioCtx || !noiseBuffer) return;
-        const p = Math.min(1.3, power || 1.0);
-        try {
-          const t = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const oGain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(126 * (0.9 + Math.random() * 0.2), t);
-          osc.frequency.exponentialRampToValueAtTime(28, t + 0.45);
-          oGain.gain.setValueAtTime(0.21 * p, t);
-          oGain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
-          osc.connect(oGain);
-          oGain.connect(getFireworkDest());
-          osc.start(t);
-          osc.stop(t + 0.52);
-
-          const src = audioCtx.createBufferSource();
-          src.buffer = noiseBuffer;
-          const lp = audioCtx.createBiquadFilter();
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(1060 * p, t);
-          lp.frequency.exponentialRampToValueAtTime(140, t + 0.94);
-          const nGain = audioCtx.createGain();
-          nGain.gain.setValueAtTime(0.19 * p, t);
-          nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.98);
-          src.connect(lp);
-          lp.connect(nGain);
-          nGain.connect(getFireworkDest());
-          src.start(t);
-          src.stop(t + 1.0);
-        } catch (e) {}
-      }
-
-      function playCrackle(count) {
-        if (!soundEnabled || !audioCtx || !noiseBuffer) return;
-        const n = count || 8;
-        try {
-          const base = audioCtx.currentTime;
-          for (let i = 0; i < n; i++) {
-            const dt = base + 0.05 + Math.random() * 0.62;
-            const src = audioCtx.createBufferSource();
-            src.buffer = noiseBuffer;
-            const hp = audioCtx.createBiquadFilter();
-            hp.type = 'highpass';
-            hp.frequency.value = 2500 + Math.random() * 2000;
-            const g = audioCtx.createGain();
-            g.gain.setValueAtTime(0.048, dt);
-            g.gain.exponentialRampToValueAtTime(0.001, dt + 0.045);
-            src.connect(hp);
-            hp.connect(g);
-            g.connect(getFireworkDest());
-            src.start(dt);
-            src.stop(dt + 0.05);
-          }
-        } catch (e) {}
-      }
-
-      function playGalaChime() {
-        if (!soundEnabled || !audioCtx) return;
-        try {
-          const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
-          const base = audioCtx.currentTime;
-          for (let idx = 0; idx < notes.length; idx++) {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(notes[idx], base + idx * 0.07);
-            g.gain.setValueAtTime(0.0008, base + idx * 0.07);
-            g.gain.linearRampToValueAtTime(0.052, base + idx * 0.07 + 0.025);
-            g.gain.exponentialRampToValueAtTime(0.0008, base + idx * 0.07 + 1.45);
-            osc.connect(g);
-            g.connect(getFireworkDest());
-            osc.start(base + idx * 0.07);
-            osc.stop(base + idx * 0.07 + 1.5);
-          }
-        } catch (e) {}
-      }
-
-      function playTearSound() {
-        if (!soundEnabled || !audioCtx || !noiseBuffer) return;
-        try {
-          const t = audioCtx.currentTime;
-          const src = audioCtx.createBufferSource();
-          src.buffer = noiseBuffer;
-          const bp = audioCtx.createBiquadFilter();
-          bp.type = 'bandpass';
-          bp.frequency.setValueAtTime(1400, t);
-          bp.frequency.exponentialRampToValueAtTime(3400, t + 0.22);
-          bp.Q.value = 1.8;
-          const g = audioCtx.createGain();
-          g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(0.14, t + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-          src.connect(bp);
-          bp.connect(g);
-          g.connect(audioCtx.destination);
-          src.start(t);
-          src.stop(t + 0.26);
-        } catch (e) {}
-      }
-
-      function playSoftPing(freq) {
-        if (!soundEnabled || !audioCtx) return;
-        try {
-          const t = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq || 880, t);
-          osc.frequency.exponentialRampToValueAtTime((freq || 880) * 1.25, t + 0.12);
-          g.gain.setValueAtTime(0.045, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-          osc.connect(g);
-          g.connect(audioCtx.destination);
-          osc.start(t);
-          osc.stop(t + 0.2);
-        } catch (e) {}
-      }
-
-      // ============================================================
-      // 2B. BACKGROUND MUSIC ENGINE (lilin-kecil.mp3 + MIDNIGHT PIANO FALLBACK)
-      // ============================================================
-      const bgmAudio = document.getElementById('bgmAudio');
-      let musicEnabled = true;
-      let musicMode = 'none'; // 'mp3' | 'synth' | 'none'
-      let synthTimer = null;
-      let synthStep = 0;
-      let mp3FadeTimer = null;
-
-      // Original warm nostalgic midnight New Year piano progression (fallback if lilin-kecil.mp3 not uploaded yet)
-      const FALLBACK_CHORDS = [
-        [261.63, 329.63, 392.00, 493.88], // Cmaj7
-        [220.00, 261.63, 329.63, 392.00], // Am7
-        [174.61, 220.00, 261.63, 329.63], // Fmaj7
-        [196.00, 246.94, 293.66, 392.00]  // G6
-      ];
-      const FALLBACK_ARP = [
-        523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392.00,
-        440.00, 523.25, 659.25, 523.25, 493.88, 523.25, 440.00, 329.63,
-        349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 349.23,
-        392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 440.00, 392.00
-      ];
-
-      function playPianoNote(freq, dur, vol, isPad) {
-        if (!musicEnabled || !audioCtx) return;
-        try {
-          const t = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const osc2 = audioCtx.createOscillator();
-          const lp = audioCtx.createBiquadFilter();
-          const g = audioCtx.createGain();
-          osc.type = isPad ? 'sine' : 'triangle';
-          osc2.type = 'sine';
-          osc.frequency.setValueAtTime(freq, t);
-          osc2.frequency.setValueAtTime(freq * 2, t);
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(isPad ? 900 : 2100, t);
-
-          const g2 = audioCtx.createGain();
-          g2.gain.value = isPad ? 0.08 : 0.16;
-
-          g.gain.setValueAtTime(0.0005, t);
-          g.gain.linearRampToValueAtTime(vol, t + (isPad ? 0.45 : 0.035));
-          g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
-
-          osc.connect(lp);
-          osc2.connect(g2);
-          g2.connect(lp);
-          lp.connect(g);
-          g.connect(audioCtx.destination);
-
-          osc.start(t);
-          osc2.start(t);
-          osc.stop(t + dur + 0.05);
-          osc2.stop(t + dur + 0.05);
-        } catch (e) {}
-      }
-
-      function stopFallbackSynth() {
-        if (synthTimer) {
-          clearInterval(synthTimer);
-          synthTimer = null;
-        }
-      }
-
-      function startFallbackSynth() {
-        if (!musicEnabled) return;
-        initAudio();
-        if (!audioCtx) return;
-        stopFallbackSynth();
-        musicMode = 'synth';
-        updateFireworkMix(false);
-
-        function tickNote() {
-          if (!musicEnabled || musicMode !== 'synth') return;
-          const chordIdx = Math.floor(synthStep / 8) % FALLBACK_CHORDS.length;
-          if (synthStep % 8 === 0) {
-            const chord = FALLBACK_CHORDS[chordIdx];
-            for (let i = 0; i < chord.length; i++) {
-              playPianoNote(chord[i], 3.8, 0.022, true);
-            }
-          }
-          const melFreq = FALLBACK_ARP[synthStep % FALLBACK_ARP.length];
-          playPianoNote(melFreq, 1.35, 0.038, false);
-          synthStep++;
-        }
-
-        tickNote();
-        synthTimer = setInterval(tickNote, 470);
-      }
-
-      function fadeInMp3() {
-        if (!bgmAudio) return;
-        if (mp3FadeTimer) clearInterval(mp3FadeTimer);
-        bgmAudio.volume = 0.04;
-        mp3FadeTimer = setInterval(function () {
-          if (!bgmAudio || bgmAudio.paused) {
-            clearInterval(mp3FadeTimer);
-            mp3FadeTimer = null;
-            return;
-          }
-          const nextVol = Math.min(BGM_MAX_VOL, bgmAudio.volume + 0.04);
-          bgmAudio.volume = nextVol;
-          if (nextVol >= BGM_MAX_VOL) {
-            clearInterval(mp3FadeTimer);
-            mp3FadeTimer = null;
-          }
-        }, 85);
-      }
-
-      function startBackgroundMusic() {
-        if (!musicEnabled) return;
-        musicMode = 'pending';
-        initAudio();
-        updateFireworkMix(false);
-        if (bgmAudio) {
-          try {
-            const playPromise = bgmAudio.play();
-            if (playPromise && typeof playPromise.then === 'function') {
-              playPromise.then(function () {
-                if (!musicEnabled) {
-                  try { bgmAudio.pause(); } catch (e) {}
-                  musicMode = 'none';
-                  updateFireworkMix(false);
-                  return;
-                }
-                stopFallbackSynth();
-                musicMode = 'mp3';
-                fadeInMp3();
-                updateFireworkMix(false);
-              }).catch(function () {
-                if (!musicEnabled) {
-                  musicMode = 'none';
-                  updateFireworkMix(false);
-                  return;
-                }
-                // If lilin-kecil.mp3 is missing or unavailable, seamlessly start warm midnight piano fallback
-                startFallbackSynth();
-              });
-            } else {
-              musicMode = 'mp3';
-              fadeInMp3();
-              updateFireworkMix(false);
-            }
-          } catch (e) {
-            startFallbackSynth();
-          }
-        } else {
-          startFallbackSynth();
-        }
-      }
-
-      function stopBackgroundMusic() {
-        musicMode = 'none';
-        if (mp3FadeTimer) {
-          clearInterval(mp3FadeTimer);
-          mp3FadeTimer = null;
-        }
-        if (bgmAudio) {
-          try { bgmAudio.pause(); } catch (e) {}
-        }
-        stopFallbackSynth();
-        updateFireworkMix(false);
-      }
-
-      // Sync fireworks volume automatically if OS/browser pauses or resumes the audio
-      if (bgmAudio) {
-        bgmAudio.addEventListener('play', function () {
-          musicMode = 'mp3';
-          updateFireworkMix(false);
-        });
-        bgmAudio.addEventListener('pause', function () {
-          if (musicMode === 'mp3') {
-            musicMode = 'none';
-            updateFireworkMix(false);
-          }
-        });
-        bgmAudio.addEventListener('ended', function () {
-          if (musicMode === 'mp3') {
-            musicMode = 'none';
-            updateFireworkMix(false);
-          }
-        });
-      }
-
-      // ============================================================
-      // 3. COLOR PALETTE & GLOWING SPARK SPRITE ATLAS
-      // ============================================================
-      const COLORS = [
-        '#ffffff', // 0: white-hot core
-        '#fff3c4', // 1: champagne gold bright
-        '#ffca57', // 2: imperial gold
-        '#ff8a38', // 3: molten amber
-        '#ff1a45', // 4: vivid royal crimson
-        '#ff527b', // 5: luminous rose crimson
-        '#c40c34', // 6: deep velvet ruby
-        '#ff4fd8', // 7: royal magenta
-        '#4cdbff', // 8: electric sapphire
-        '#3cf2be', // 9: emerald sparkle
-        '#c299ff'  // 10: luxury amethyst
-      ];
-
-      // Pre-render soft glowing orb + 4-point star sprites per color for ultra-fast 60 FPS!
-      const SP = 32;
-      const orbAtlas = document.createElement('canvas');
-      orbAtlas.width = COLORS.length * SP;
-      orbAtlas.height = SP * 2; // row 0: soft orb, row 1: 4-point star sparkle
-      const octx = orbAtlas.getContext('2d');
-
-      for (let ci = 0; ci < COLORS.length; ci++) {
-        const cx = ci * SP + SP * 0.5;
-        // Row 0: luminous spark orb
-        const g1 = octx.createRadialGradient(cx, SP * 0.5, 0, cx, SP * 0.5, SP * 0.46);
-        g1.addColorStop(0, '#ffffff');
-        g1.addColorStop(0.28, COLORS[ci]);
-        g1.addColorStop(0.65, COLORS[ci] + '55');
-        g1.addColorStop(1, 'rgba(0,0,0,0)');
-        octx.fillStyle = g1;
-        octx.beginPath();
-        octx.arc(cx, SP * 0.5, SP * 0.46, 0, Math.PI * 2);
-        octx.fill();
-
-        // Row 1: crisp 4-point cross sparkle star
-        const cy = SP * 1.5;
-        const g2 = octx.createRadialGradient(cx, cy, 0, cx, cy, SP * 0.46);
-        g2.addColorStop(0, '#ffffff');
-        g2.addColorStop(0.35, COLORS[ci]);
-        g2.addColorStop(1, 'rgba(0,0,0,0)');
-        octx.fillStyle = g2;
-        octx.beginPath();
-        octx.arc(cx, cy, SP * 0.28, 0, Math.PI * 2);
-        octx.fill();
-
-        octx.save();
-        octx.translate(cx, cy);
-        octx.fillStyle = '#ffffff';
-        octx.shadowColor = COLORS[ci];
-        octx.shadowBlur = 6;
-        // Vertical & horizontal diamond flare rays
-        octx.beginPath();
-        octx.moveTo(0, -13); octx.lineTo(1.8, -1.8); octx.lineTo(13, 0);
-        octx.lineTo(1.8, 1.8); octx.lineTo(0, 13); octx.lineTo(-1.8, 1.8);
-        octx.lineTo(-13, 0); octx.lineTo(-1.8, -1.8); octx.closePath();
-        octx.fill();
-        octx.restore();
-      }
-
-      // ============================================================
-      // 4. MAIN CINEMATIC SCENE: TWINKLING STARS, COMETS, PASSING PLANE,
-      //    DETAILED CITY SKYLINE, ILLUMINATED SUSPENSION BRIDGE, WATER & FIREWORKS
-      // ============================================================
-      const stageEl = document.getElementById('skyStage');
-      const canvas = document.getElementById('fxCanvas');
-      const ctx = canvas.getContext('2d');
-
-      let W = 0, H = 0, DPR = 1, horizonY = 0;
-
-      // Offscreen cached architectural city + bridge layer (crisp & fast!)
-      const sceneryCanvas = document.createElement('canvas');
-      const scCtx = sceneryCanvas.getContext('2d');
-
-      let stars = [];
-      let constellations = [];
-      let comets = [];
-      let passingPlanes = [];
-      let bridgeTraffic = [];
-      let bridgeBeacons = [];
-      let citySpireBeacons = [];
-      let bridgeGeometry = { t1: 0, t2: 0, towerTop: 0, deckY: 0 };
-
-      let rockets = [];
-      let particles = [];
-      let flashes = [];
-      let skyAmbientFlash = 0;
-      let skyAmbientColor = 'rgba(255, 45, 85, ';
-
-      let nextCometIn = 1.4;
-      let nextPlaneIn = 2.8;
-
-      function randRange(a, b) {
-        return a + Math.random() * (b - a);
-      }
-
-      function buildStarfield() {
-        stars = [];
-        const count = Math.min(260, Math.floor((W * horizonY) / 2100));
-        for (let i = 0; i < count; i++) {
-          const tier = Math.random();
-          stars.push({
-            x: Math.random() * W,
-            y: Math.random() * (horizonY * 0.88),
-            r: tier > 0.86 ? randRange(1.7, 2.8) : (tier > 0.45 ? randRange(0.9, 1.6) : randRange(0.5, 1.0)),
-            sparkle: tier > 0.84,
-            cIdx: tier > 0.88 ? (Math.random() < 0.5 ? 1 : (Math.random() < 0.5 ? 8 : 5)) : (Math.random() < 0.65 ? 0 : 1),
-            phase: Math.random() * Math.PI * 2,
-            speed: randRange(1.6, 4.8),
-            baseA: randRange(0.32, 0.92)
-          });
-        }
-
-        // Subtle golden constellation lines connecting a few upper stars
-        constellations = [];
-        const brightStars = stars.filter(function (s) { return s.sparkle && s.y < horizonY * 0.55; });
-        for (let i = 0; i < brightStars.length; i++) {
-          for (let j = i + 1; j < brightStars.length; j++) {
-            const dx = brightStars[i].x - brightStars[j].x;
-            const dy = brightStars[i].y - brightStars[j].y;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 45 && dist < 135 && constellations.length < 18) {
-              constellations.push([brightStars[i], brightStars[j]]);
-            }
-          }
-        }
-      }
-
-      function bridgeCableY(x, t1, t2, towerTop, deckY) {
-        if (x < t1) {
-          const u = 1 - x / Math.max(1, t1);
-          return towerTop + (deckY - 10 - towerTop) * (u * u * 0.94);
-        } else if (x <= t2) {
-          const u = (x - (t1 + t2) * 0.5) / Math.max(1, (t2 - t1) * 0.5);
-          return (deckY - 16) - (deckY - 16 - towerTop) * (u * u);
-        } else {
-          const u = (x - t2) / Math.max(1, W - t2);
-          return towerTop + (deckY - 10 - towerTop) * (u * u * 0.94);
-        }
-      }
-
-      function buildCityAndBridgeLayer() {
-        horizonY = Math.floor(H * 0.80);
-        sceneryCanvas.width = Math.floor(W * DPR);
-        sceneryCanvas.height = Math.floor(H * DPR);
-        scCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        scCtx.clearRect(0, 0, W, H);
-
-        citySpireBeacons = [];
-        bridgeBeacons = [];
-
-        // 1. Distant Mountain / Harbor Ridge Silhouette
-        scCtx.fillStyle = '#0c0816';
-        scCtx.beginPath();
-        scCtx.moveTo(0, horizonY);
-        for (let x = 0; x <= W; x += 24) {
-          const ridge = Math.sin(x * 0.008) * 18 + Math.cos(x * 0.019 + 1.2) * 11 + 26;
-          scCtx.lineTo(x, horizonY - ridge);
-        }
-        scCtx.lineTo(W, horizonY);
-        scCtx.closePath();
-        scCtx.fill();
-
-        // 2. Back-Layer City Towers (atmospheric indigo-plum silhouettes + subtle lights)
-        let bx = -10;
-        let idx = 0;
-        while (bx < W + 20) {
-          const bw = Math.floor(24 + ((idx * 17) % 34));
-          const centerFactor = 1 - Math.abs((bx + bw * 0.5) / W - 0.5) * 1.15;
-          const bh = Math.floor((38 + ((idx * 29) % 68)) * Math.max(0.55, centerFactor) * Math.min(1.25, H / 640));
-          const by = horizonY - bh;
-
-          scCtx.fillStyle = '#110b1c';
-          scCtx.fillRect(bx, by, bw - 2, bh);
-
-          // Soft rim outline on top edge
-          scCtx.fillStyle = 'rgba(223, 184, 120, 0.14)';
-          scCtx.fillRect(bx, by, bw - 2, 1.2);
-
-          // Tiny distant warm windows
-          for (let wy = by + 6; wy < horizonY - 8; wy += 7) {
-            for (let wx = bx + 4; wx < bx + bw - 6; wx += 6) {
-              const hash = Math.sin(wx * 12.9898 + wy * 78.233) * 43758.5453;
-              const r = hash - Math.floor(hash);
-              if (r > 0.68) {
-                scCtx.fillStyle = r > 0.90 ? 'rgba(255, 115, 145, 0.42)' : 'rgba(255, 215, 140, 0.34)';
-                scCtx.fillRect(wx, wy, 2.2, 3.2);
-              }
-            }
-          }
-          bx += bw - 3;
-          idx++;
-        }
-
-        // 3. Foreground Iconic City Skyline (crisp skyscrapers, spires, domes, bright lit windows!)
-        bx = -6;
-        idx = 0;
-        while (bx < W + 16) {
-          const bw = Math.floor(28 + ((idx * 23) % 42));
-          const normX = (bx + bw * 0.5) / W;
-          // Higher clusters on left-center & right-center framing the bridge center clearly
-          const cluster = 0.72 + 0.48 * Math.sin(normX * Math.PI);
-          const tallBoost = (idx % 5 === 2) ? 1.38 : 1.0;
-          const bh = Math.floor((44 + ((idx * 37) % 72)) * cluster * tallBoost * Math.min(1.25, H / 660));
-          const by = horizonY - bh;
-
-          // Building body with subtle dark luxury gradient
-          const bGrad = scCtx.createLinearGradient(bx, by, bx, horizonY);
-          bGrad.addColorStop(0, '#181024');
-          bGrad.addColorStop(1, '#09060f');
-          scCtx.fillStyle = bGrad;
-          scCtx.fillRect(bx, by, bw - 3, bh);
-
-          // Architectural roofline variations (stepped crown, spire, or sloped roof)
-          const style = idx % 4;
-          if (style === 0 && bw > 34) {
-            // Stepped art-deco crown + antenna spire
-            const stepW = Math.floor((bw - 3) * 0.58);
-            const stepX = bx + Math.floor(((bw - 3) - stepW) * 0.5);
-            scCtx.fillStyle = '#1b1228';
-            scCtx.fillRect(stepX, by - 12, stepW, 12);
-            scCtx.strokeStyle = 'rgba(223, 184, 120, 0.45)';
-            scCtx.lineWidth = 1.2;
-            scCtx.beginPath();
-            scCtx.moveTo(stepX + stepW * 0.5, by - 12);
-            scCtx.lineTo(stepX + stepW * 0.5, by - 30);
-            scCtx.stroke();
-            citySpireBeacons.push({ x: stepX + stepW * 0.5, y: by - 31, phase: idx * 1.1 });
-          } else if (style === 2 && bw > 30) {
-            // Twin rooftop glowing gold accent strips
-            scCtx.fillStyle = 'rgba(255, 224, 155, 0.55)';
-            scCtx.fillRect(bx + 2, by + 2, bw - 7, 1.8);
-          }
-
-          // Crisp golden & subtle crimson rim highlight along building sides
-          scCtx.strokeStyle = 'rgba(223, 184, 120, 0.16)';
-          scCtx.lineWidth = 0.8;
-          scCtx.strokeRect(bx + 0.4, by + 0.4, bw - 3.8, bh);
-
-          // Crisp glowing window grid (warm champagne gold, soft amber, occasional ruby & cyan)
-          const winStepX = 7;
-          const winStepY = 8;
-          for (let wy = by + 7; wy < horizonY - 12; wy += winStepY) {
-            for (let wx = bx + 5; wx < bx + bw - 8; wx += winStepX) {
-              const hVal = Math.sin(wx * 19.31 + wy * 91.7 + idx) * 43758.5453;
-              const r = hVal - Math.floor(hVal);
-              if (r > 0.44) {
-                if (r > 0.94) scCtx.fillStyle = 'rgba(255, 77, 109, 0.88)';
-                else if (r > 0.86) scCtx.fillStyle = 'rgba(120, 220, 255, 0.72)';
-                else if (r > 0.65) scCtx.fillStyle = 'rgba(255, 226, 156, 0.88)';
-                else scCtx.fillStyle = 'rgba(235, 178, 92, 0.58)';
-                scCtx.fillRect(wx, wy, 3.4, 4.2);
-              }
-            }
-          }
-
-          bx += bw - 2;
-          idx++;
-        }
-
-        // Subtle waterfront embankment glow right along horizonY
-        const shoreGrad = scCtx.createLinearGradient(0, horizonY - 14, 0, horizonY + 2);
-        shoreGrad.addColorStop(0, 'rgba(255, 180, 90, 0)');
-        shoreGrad.addColorStop(1, 'rgba(255, 140, 88, 0.22)');
-        scCtx.fillStyle = shoreGrad;
-        scCtx.fillRect(0, horizonY - 14, W, 16);
-
-        // 4. GRAND ILLUMINATED SUSPENSION BRIDGE (CRISP, ARCHITECTURAL, UNMISTAKABLE!)
-        const t1 = Math.floor(W * 0.22);
-        const t2 = Math.floor(W * 0.78);
-        const towerH = Math.min(180, Math.max(96, Math.floor(H * 0.24)));
-        const towerTop = horizonY - towerH;
-        const deckY = horizonY - 22;
-        bridgeGeometry = { t1: t1, t2: t2, towerTop: towerTop, deckY: deckY };
-
-        // Vertical suspender cables (fine golden-steel lines connecting main cable to bridge deck)
-        scCtx.strokeStyle = 'rgba(248, 228, 188, 0.24)';
-        scCtx.lineWidth = 0.9;
-        const suspStep = Math.max(8, Math.floor(W / 90));
-        scCtx.beginPath();
-        for (let x = 4; x < W - 4; x += suspStep) {
-          if (Math.abs(x - t1) < 12 || Math.abs(x - t2) < 12) continue;
-          const cy = bridgeCableY(x, t1, t2, towerTop, deckY);
-          scCtx.moveTo(x, cy);
-          scCtx.lineTo(x, deckY);
-        }
-        scCtx.stroke();
-
-        // Main sweeping catenary suspension cables (dark steel core + glowing gold/crimson fairy lights!)
-        scCtx.save();
-        scCtx.strokeStyle = '#1b1322';
-        scCtx.lineWidth = 4.2;
-        scCtx.beginPath();
-        for (let x = 0; x <= W; x += 4) {
-          const cy = bridgeCableY(x, t1, t2, towerTop, deckY);
-          if (x === 0) scCtx.moveTo(x, cy);
-          else scCtx.lineTo(x, cy);
-        }
-        scCtx.stroke();
-
-        scCtx.strokeStyle = 'rgba(255, 224, 152, 0.82)';
-        scCtx.lineWidth = 1.6;
-        scCtx.shadowColor = '#ffca57';
-        scCtx.shadowBlur = 8;
-        scCtx.stroke();
-        scCtx.restore();
-
-        // Illuminated string bulbs along the main suspension cables
-        const bulbStep = Math.max(9, Math.floor(W / 85));
-        for (let x = 6; x < W - 6; x += bulbStep) {
-          const cy = bridgeCableY(x, t1, t2, towerTop, deckY);
-          const isRuby = Math.floor(x / bulbStep) % 4 === 0;
-          scCtx.fillStyle = isRuby ? '#ff4d6d' : '#fff0c2';
-          scCtx.beginPath();
-          scCtx.arc(x, cy, isRuby ? 1.8 : 1.4, 0, Math.PI * 2);
-          scCtx.fill();
-        }
-
-        // Twin Iconic Suspension Bridge Towers (detailed steel pillars, X-bracing, illuminated portals)
-        [t1, t2].forEach(function (tx, ti) {
-          const halfW = W < 500 ? 7 : 10;
-          const legW = W < 500 ? 3.5 : 4.8;
-
-          // Concrete bridge pier base in water
-          scCtx.fillStyle = '#130d19';
-          scCtx.fillRect(tx - halfW - 5, deckY + 2, (halfW + 5) * 2, horizonY - deckY + 4);
-
-          // Left & right steel tower legs
-          const legGrad = scCtx.createLinearGradient(tx - halfW, towerTop, tx + halfW, horizonY);
-          legGrad.addColorStop(0, '#2c1f2e');
-          legGrad.addColorStop(0.5, '#191120');
-          legGrad.addColorStop(1, '#0d0812');
-          scCtx.fillStyle = legGrad;
-          scCtx.fillRect(tx - halfW, towerTop, legW, horizonY - towerTop);
-          scCtx.fillRect(tx + halfW - legW, towerTop, legW, horizonY - towerTop);
-
-          // Glowing gold edge uplighting on inner tower legs
-          scCtx.fillStyle = 'rgba(255, 224, 152, 0.55)';
-          scCtx.fillRect(tx - halfW + legW - 0.8, towerTop, 1.1, horizonY - towerTop);
-          scCtx.fillRect(tx + halfW - legW, towerTop, 1.1, horizonY - towerTop);
-
-          // Horizontal cross-beams + diagonal X-truss bracing
-          const tiers = [0.06, 0.30, 0.54, 0.76];
-          scCtx.strokeStyle = 'rgba(255, 220, 150, 0.45)';
-          scCtx.lineWidth = 1.2;
-          for (let k = 0; k < tiers.length; k++) {
-            const ty = towerTop + (deckY - towerTop) * tiers[k];
-            scCtx.fillStyle = '#24182a';
-            scCtx.fillRect(tx - halfW, ty, halfW * 2, 4.5);
-            scCtx.fillStyle = 'rgba(255, 226, 158, 0.65)';
-            scCtx.fillRect(tx - halfW, ty, halfW * 2, 1.2);
-
-            if (k < tiers.length - 1) {
-              const ny = towerTop + (deckY - towerTop) * tiers[k + 1];
-              scCtx.beginPath();
-              scCtx.moveTo(tx - halfW + legW, ty + 4);
-              scCtx.lineTo(tx + halfW - legW, ny);
-              scCtx.moveTo(tx + halfW - legW, ty + 4);
-              scCtx.lineTo(tx - halfW + legW, ny);
-              scCtx.stroke();
-            }
-          }
-
-          // Ornate crown cap + blinking crimson aviation beacon on top
-          scCtx.fillStyle = '#dfb878';
-          scCtx.fillRect(tx - halfW - 1, towerTop - 3, halfW * 2 + 2, 3);
-          bridgeBeacons.push({ x: tx, y: towerTop - 8, phase: ti * 1.8 });
-        });
-
-        // Bridge Roadway Deck (solid dark girder + golden truss + streetlamps)
-        scCtx.fillStyle = '#0e0914';
-        scCtx.fillRect(0, deckY - 2, W, 9);
-        scCtx.fillStyle = 'rgba(255, 222, 148, 0.78)';
-        scCtx.fillRect(0, deckY - 2, W, 1.6);
-        scCtx.fillStyle = 'rgba(230, 33, 69, 0.42)';
-        scCtx.fillRect(0, deckY + 6, W, 1.2);
-
-        // Warm streetlamps along the entire bridge deck
-        const lampStep = Math.max(18, Math.floor(W / 38));
-        for (let x = 10; x < W; x += lampStep) {
-          scCtx.strokeStyle = 'rgba(223, 184, 120, 0.48)';
-          scCtx.lineWidth = 1;
-          scCtx.beginPath();
-          scCtx.moveTo(x, deckY - 2);
-          scCtx.lineTo(x, deckY - 9);
-          scCtx.stroke();
-
-          const lg = scCtx.createRadialGradient(x, deckY - 9, 0, x, deckY - 9, 7);
-          lg.addColorStop(0, 'rgba(255, 244, 210, 0.95)');
-          lg.addColorStop(0.4, 'rgba(255, 200, 100, 0.35)');
-          lg.addColorStop(1, 'rgba(255, 200, 100, 0)');
-          scCtx.fillStyle = lg;
-          scCtx.beginPath();
-          scCtx.arc(x, deckY - 9, 7, 0, Math.PI * 2);
-          scCtx.fill();
-        }
-
-        // Pre-render subtle mirrored base reflection of the city & bridge into water below horizonY
-        scCtx.save();
-        scCtx.beginPath();
-        scCtx.rect(0, horizonY, W, H - horizonY);
-        scCtx.clip();
-        scCtx.translate(0, horizonY * 2);
-        scCtx.scale(1, -0.58);
-        scCtx.globalAlpha = 0.34;
-        scCtx.drawImage(sceneryCanvas, 0, 0, W, H);
-        scCtx.restore();
-
-        // Populate live moving tiny bridge traffic lights (warm headlights -> right, crimson taillights <- left)
-        bridgeTraffic = [];
-        const carCount = Math.max(10, Math.floor(W / 58));
-        for (let i = 0; i < carCount; i++) {
-          const dir = i % 2 === 0 ? 1 : -1;
-          bridgeTraffic.push({
-            x: Math.random() * W,
-            dir: dir,
-            spd: randRange(18, 42) * dir
-          });
-        }
-      }
-
-      // ============================================================
-      // 5. FALLING COMETS & PASSING AIRPLANE SPAWNERS
-      // ============================================================
-      function spawnComet() {
-        const fromLeft = Math.random() < 0.62;
-        const startX = fromLeft ? randRange(-W * 0.05, W * 0.55) : randRange(W * 0.45, W * 1.05);
-        const startY = randRange(H * 0.03, horizonY * 0.36);
-        const speed = randRange(420, 680);
-        const angle = fromLeft ? randRange(0.28, 0.58) : randRange(Math.PI - 0.58, Math.PI - 0.28);
-        const isGold = Math.random() < 0.65;
-        comets.push({
-          x: startX,
-          y: startY,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1.0,
-          decay: randRange(0.75, 1.25),
-          tailLen: randRange(95, 175),
-          cIdx: isGold ? 1 : (Math.random() < 0.5 ? 8 : 5)
-        });
-      }
-
-      function spawnPassingPlane() {
-        const fromLeft = Math.random() < 0.55;
-        const y = randRange(horizonY * 0.14, horizonY * 0.40);
-        const spd = randRange(44, 68) * (fromLeft ? 1 : -1);
-        passingPlanes.push({
-          x: fromLeft ? -40 : W + 40,
-          y: y,
-          vx: spd,
-          vy: randRange(-4.5, 4.5),
-          trail: [],
-          blinkPhase: Math.random() * 10
-        });
-      }
-
-      function drawPassingPlanes(dt, tSec) {
-        for (let i = passingPlanes.length - 1; i >= 0; i--) {
-          const pl = passingPlanes[i];
-          pl.x += pl.vx * dt;
-          pl.y += pl.vy * dt;
-          pl.trail.push({ x: pl.x, y: pl.y, a: 1.0 });
-          if (pl.trail.length > 52) pl.trail.shift();
-
-          if ((pl.vx > 0 && pl.x > W + 90) || (pl.vx < 0 && pl.x < -90)) {
-            passingPlanes.splice(i, 1);
-            continue;
-          }
-
-          // Faint shimmering contrail ribbon
-          ctx.save();
-          ctx.globalCompositeOperation = 'lighter';
-          for (let k = 1; k < pl.trail.length; k++) {
-            const p0 = pl.trail[k - 1];
-            const p1 = pl.trail[k];
-            const ratio = k / pl.trail.length;
-            ctx.strokeStyle = 'rgba(255, 238, 205, ' + (ratio * 0.24).toFixed(3) + ')';
-            ctx.lineWidth = 0.6 + ratio * 1.4;
-            ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-            ctx.stroke();
-          }
-
-          // Sleek plane silhouette rotated along travel direction
-          const ang = Math.atan2(pl.vy, pl.vx);
-          ctx.translate(pl.x, pl.y);
-          ctx.rotate(ang);
-
-          ctx.fillStyle = '#fff3d6';
-          ctx.shadowColor = '#ffca57';
-          ctx.shadowBlur = 8;
-          ctx.beginPath();
-          ctx.moveTo(11, 0);
-          ctx.lineTo(2, -1.8);
-          ctx.lineTo(-4, -9.5);
-          ctx.lineTo(-6.2, -9.5);
-          ctx.lineTo(-3, -1.8);
-          ctx.lineTo(-9, -1.2);
-          ctx.lineTo(-11.5, -4.5);
-          ctx.lineTo(-12.8, -4.5);
-          ctx.lineTo(-11.2, 0);
-          ctx.lineTo(-12.8, 4.5);
-          ctx.lineTo(-11.5, 4.5);
-          ctx.lineTo(-9, 1.2);
-          ctx.lineTo(-3, 1.8);
-          ctx.lineTo(-6.2, 9.5);
-          ctx.lineTo(-4, 9.5);
-          ctx.lineTo(2, 1.8);
-          ctx.closePath();
-          ctx.fill();
-
-          // Blinking crimson anti-collision beacon + white wing strobe
-          const strobe = Math.sin(tSec * 8.5 + pl.blinkPhase) > 0.62;
-          if (strobe) {
-            ctx.fillStyle = '#ff2a55';
-            ctx.shadowColor = '#ff2a55';
-            ctx.shadowBlur = 12;
-            ctx.beginPath();
-            ctx.arc(-1, 0, 2.2, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.shadowColor = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(-4.5, -8.8, 1.6, 0, Math.PI * 2);
-            ctx.arc(-4.5, 8.8, 1.6, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-      }
-
-      function drawComets(dt) {
+      draw(ctx) {
         ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
-        for (let i = comets.length - 1; i >= 0; i--) {
-          const cm = comets[i];
-          cm.x += cm.vx * dt;
-          cm.y += cm.vy * dt;
-          cm.life -= cm.decay * dt;
-          if (cm.life <= 0 || cm.y > horizonY) {
-            comets.splice(i, 1);
-            continue;
-          }
-
-          const spd = Math.hypot(cm.vx, cm.vy) || 1;
-          const nx = cm.vx / spd;
-          const ny = cm.vy / spd;
-          const len = cm.tailLen * Math.min(1, cm.life * 1.4);
-          const tx = cm.x - nx * len;
-          const ty = cm.y - ny * len;
-
-          const grad = ctx.createLinearGradient(cm.x, cm.y, tx, ty);
-          grad.addColorStop(0, 'rgba(255, 255, 255, ' + cm.life.toFixed(2) + ')');
-          grad.addColorStop(0.25, COLORS[cm.cIdx] + 'cc');
-          grad.addColorStop(1, 'rgba(255, 200, 120, 0)');
-
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 2.4;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(cm.x, cm.y);
-          ctx.lineTo(tx, ty);
-          ctx.stroke();
-
-          // Bright 4-point star head
-          drawSprite(1, cm.cIdx, cm.x, cm.y, 18 * Math.min(1, cm.life * 1.3), cm.life);
-
-          // Shed tiny stardust embers along comet path
-          if (Math.random() < 0.72) {
-            addParticle({
-              x: cm.x - nx * randRange(4, 24),
-              y: cm.y - ny * randRange(4, 24),
-              px: cm.x, py: cm.y,
-              vx: -nx * randRange(0.2, 0.9) + randRange(-0.4, 0.4),
-              vy: -ny * randRange(0.2, 0.9) + randRange(0.1, 0.5),
-              drag: 0.95, grav: 0.012,
-              life: 0.55, decay: 0.025,
-              c: cm.cIdx, coreC: 0,
-              size: randRange(6, 11),
-              star: Math.random() < 0.45,
-              twinkle: true,
-              ribbon: false
-            });
-          }
-        }
-        ctx.restore();
-      }
-
-      // ============================================================
-      // 6. MINI LIVE STARDUST & FLIGHT ARCS INSIDE BOARDING PASS HEADER
-      // ============================================================
-      const ticketSky = document.getElementById('ticketSkyCanvas');
-      const tsctx = ticketSky ? ticketSky.getContext('2d') : null;
-      let tW = 0, tH = 0, tStars = [];
-
-      function cubicPoint(p0, p1, p2, p3, t) {
-        const u = 1 - t;
-        const tt = t * t;
-        const uu = u * u;
-        return {
-          x: uu * u * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + tt * t * p3.x,
-          y: uu * u * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + tt * t * p3.y
-        };
-      }
-
-      function resizeTicketSky() {
-        if (!ticketSky || !tsctx) return;
-        const parent = ticketSky.parentElement;
-        if (!parent) return;
-        const rect = parent.getBoundingClientRect();
-        tW = Math.max(260, Math.floor(rect.width || 420));
-        tH = Math.max(180, Math.floor(rect.height || 260));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        ticketSky.width = Math.floor(tW * dpr);
-        ticketSky.height = Math.floor(tH * dpr);
-        tsctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        tStars = [];
-        for (let i = 0; i < 28; i++) {
-          tStars.push({
-            x: Math.random() * tW,
-            y: Math.random() * tH,
-            r: 0.6 + Math.random() * 1.2,
-            vy: 0.08 + Math.random() * 0.16,
-            phase: Math.random() * Math.PI * 2,
-            red: Math.random() < 0.3
-          });
-        }
-      }
-
-      function renderTicketSky(tSec) {
-        if (!tsctx || !document.body.classList.contains('pass-open')) return;
-        if (tW === 0) resizeTicketSky();
-        tsctx.clearRect(0, 0, tW, tH);
-
-        for (let i = 0; i < tStars.length; i++) {
-          const s = tStars[i];
-          s.y -= s.vy;
-          if (s.y < -3) { s.y = tH + 3; s.x = Math.random() * tW; }
-          const a = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(tSec * 2.2 + s.phase));
-          tsctx.fillStyle = s.red ? ('rgba(255,77,109,' + a.toFixed(2) + ')') : ('rgba(255,235,194,' + a.toFixed(2) + ')');
-          tsctx.beginPath();
-          tsctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          tsctx.fill();
-        }
-
-        const paths = [
-          {
-            p0: { x: -12, y: tH * 0.85 }, p1: { x: tW * 0.35, y: tH * 0.12 },
-            p2: { x: tW * 0.72, y: tH * 0.55 }, p3: { x: tW + 12, y: tH * 0.28 },
-            spd: 0.12, off: 0.0, stroke: 'rgba(223,184,120,0.22)'
-          },
-          {
-            p0: { x: tW * 0.12, y: tH + 10 }, p1: { x: tW * 0.52, y: tH * 0.48 },
-            p2: { x: tW * 0.78, y: tH * 0.34 }, p3: { x: tW + 12, y: -10 },
-            spd: 0.09, off: 0.48, stroke: 'rgba(255,77,109,0.18)'
-          }
-        ];
-
-        for (let i = 0; i < paths.length; i++) {
-          const p = paths[i];
-          tsctx.save();
-          tsctx.beginPath();
-          tsctx.moveTo(p.p0.x, p.p0.y);
-          tsctx.bezierCurveTo(p.p1.x, p.p1.y, p.p2.x, p.p2.y, p.p3.x, p.p3.y);
-          tsctx.strokeStyle = p.stroke;
-          tsctx.lineWidth = 1;
-          tsctx.setLineDash([4, 6]);
-          tsctx.stroke();
-
-          const pt = cubicPoint(p.p0, p.p1, p.p2, p.p3, (tSec * p.spd + p.off) % 1);
-          const g = tsctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 8);
-          g.addColorStop(0, 'rgba(255,244,210,0.95)');
-          g.addColorStop(1, 'rgba(223,184,120,0)');
-          tsctx.setLineDash([]);
-          tsctx.fillStyle = g;
-          tsctx.beginPath();
-          tsctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
-          tsctx.fill();
-          tsctx.restore();
-        }
-      }
-
-      const routePlaneEl = document.getElementById('routePlane');
-      const routeTelemetryEl = document.getElementById('routeTelemetry');
-      let planeProg = 0;
-
-      function updateRoutePlane(dt) {
-        if (!routePlaneEl || !document.body.classList.contains('pass-open')) return;
-        planeProg = (planeProg + dt * 0.24) % 1;
-        const t = planeProg < 0.82 ? (planeProg / 0.82) : 1.0;
-        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-
-        const u = 1 - ease;
-        const x = (u * u * 6 + 2 * u * ease * 70 + ease * ease * 134) / 140 * 100;
-        const y = (u * u * 24 + 2 * u * ease * 1 + ease * ease * 24) / 34 * 78;
-        const dx = 2 * u * (70 - 6) + 2 * ease * (134 - 70);
-        const dy = 2 * u * (1 - 24) + 2 * ease * (24 - 1);
-        const deg = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-
-        const fade = planeProg < 0.08 ? (planeProg / 0.08) : (planeProg > 0.90 ? (1 - planeProg) / 0.10 : 1);
-        routePlaneEl.style.left = x.toFixed(2) + '%';
-        routePlaneEl.style.top = y.toFixed(2) + '%';
-        routePlaneEl.style.opacity = fade.toFixed(2);
-        routePlaneEl.style.transform = 'translate(-50%, -50%) rotate(' + deg.toFixed(1) + 'deg)';
-
-        if (routeTelemetryEl) {
-          const pct = Math.round(ease * 100);
-          routeTelemetryEl.textContent = pct >= 99 ? 'ARRIVING 2027 ✦' : ('EN ROUTE • ' + pct + '%');
-        }
-      }
-
-      const FLAP_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-';
-      function runSplitFlapReveal() {
-        document.querySelectorAll('[data-flap]').forEach(function (el, idx) {
-          const target = el.getAttribute('data-flap') || '';
-          setTimeout(function () {
-            let step = 0;
-            const totalSteps = 10 + target.length * 2;
-            const timer = setInterval(function () {
-              let out = '';
-              for (let i = 0; i < target.length; i++) {
-                const ch = target[i];
-                if (ch === ' ' || ch === ':' || ch === '-' || ch === '.' || ch === '\'') out += ch;
-                else if (step >= i * 2 + 6) out += ch;
-                else out += FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
-              }
-              el.textContent = out;
-              step++;
-              if (step > totalSteps) {
-                el.textContent = target;
-                clearInterval(timer);
-              }
-            }, 34);
-          }, idx * 55);
-        });
-      }
-
-      // ============================================================
-      // 7. GRAND CINEMATIC FIREWORKS ENGINE (6 TYPES + BRIDGE FOUNTAINS)
-      // ============================================================
-      const MAX_PARTICLES = window.innerWidth < 600 ? 4200 : 7200;
-
-      function addParticle(p) {
-        if (particles.length >= MAX_PARTICLES) return;
-        particles.push(p);
-      }
-
-      function addFlash(x, y, radius, colorHex, ambCol) {
-        flashes.push({ x: x, y: y, r: radius, color: colorHex, life: 1.0 });
-        skyAmbientFlash = Math.min(0.28, skyAmbientFlash + 0.14);
-        if (ambCol) skyAmbientColor = ambCol;
-      }
-
-      function drawSprite(row, cIdx, x, y, size, alpha) {
-        if (alpha <= 0.03) return;
-        ctx.globalAlpha = Math.min(1, alpha);
-        ctx.drawImage(orbAtlas, cIdx * SP, row * SP, SP, SP, x - size * 0.5, y - size * 0.5, size, size);
-      }
-
-      // 1) Double-Ring Royal Chrysanthemum with luminous curved ribbons
-      function burstChrysanthemum(x, y, primaryC, accentC, scale) {
-        const sc = scale || 1.0;
-        playBoom(0.95 * sc);
-        addFlash(
-          x, y, 175 * sc,
-          primaryC === 4 ? 'rgba(255,30,72,0.46)' : 'rgba(255,205,92,0.40)',
-          primaryC === 4 ? 'rgba(230, 30, 68, ' : 'rgba(245, 190, 90, '
-        );
-        const count = Math.floor(190 * sc);
-        const goldenAngle = 2.3999632;
-        for (let i = 0; i < count; i++) {
-          const theta = i * goldenAngle;
-          const ring = Math.sqrt((i + 0.5) / count);
-          const spd = (1.8 + ring * 5.6) * sc * randRange(0.88, 1.12);
-          const isInner = ring < 0.44;
-          addParticle({
-            x: x, y: y, px: x, py: y,
-            vx: Math.cos(theta) * spd,
-            vy: Math.sin(theta) * spd,
-            drag: 0.966, grav: 0.046,
-            life: 1.0, decay: randRange(0.0082, 0.013),
-            c: isInner ? accentC : primaryC,
-            coreC: 0,
-            size: randRange(10, 18) * sc,
-            star: ring > 0.72 || isInner,
-            twinkle: Math.random() < 0.52,
-            ribbon: true,
-            trail: ring > 0.62 && Math.random() < 0.45
-          });
-        }
-      }
-
-      // 2) Imperial Brocade Willow (long drooping gold & crimson waterfall fronds)
-      function burstRoyalWillow(x, y, mainC, secondaryC, scale) {
-        const sc = scale || 1.0;
-        playBoom(1.1 * sc);
-        addFlash(
-          x, y, 195 * sc,
-          mainC === 4 ? 'rgba(255,38,76,0.46)' : 'rgba(255,214,108,0.44)',
-          'rgba(255, 195, 95, '
-        );
-        const count = Math.floor(220 * sc);
-        for (let i = 0; i < count; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const spd = randRange(1.0, 5.8) * sc;
-          const isAlt = Math.random() < 0.42;
-          addParticle({
-            x: x, y: y, px: x, py: y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 0.45,
-            drag: 0.961, grav: 0.072,
-            life: 1.0, decay: randRange(0.0056, 0.0094),
-            c: isAlt ? secondaryC : mainC,
-            coreC: 1,
-            size: randRange(9, 16) * sc,
-            star: Math.random() < 0.42,
-            twinkle: true,
-            ribbon: true,
-            trail: Math.random() < 0.55
-          });
-        }
-      }
-
-      // 3) 5-Point Royal Starburst (crisp star-shaped firework!)
-      function burstStarShape(x, y, mainC, innerC, scale) {
-        const sc = scale || 1.0;
-        playBoom(1.0 * sc);
-        playCrackle(6);
-        addFlash(x, y, 175 * sc, 'rgba(255,215,120,0.42)', 'rgba(255, 185, 95, ');
-        const pts = 5;
-        const perEdge = 16;
-        const rot = randRange(-0.25, 0.25);
-        for (let p = 0; p < pts * 2; p++) {
-          const a1 = (p / (pts * 2)) * Math.PI * 2 - Math.PI * 0.5 + rot;
-          const a2 = ((p + 1) / (pts * 2)) * Math.PI * 2 - Math.PI * 0.5 + rot;
-          const r1 = (p % 2 === 0 ? 5.2 : 2.3) * sc;
-          const r2 = ((p + 1) % 2 === 0 ? 5.2 : 2.3) * sc;
-          for (let s = 0; s < perEdge; s++) {
-            const f = s / perEdge;
-            const vx = (Math.cos(a1) * r1 * (1 - f) + Math.cos(a2) * r2 * f) * randRange(0.95, 1.05);
-            const vy = (Math.sin(a1) * r1 * (1 - f) + Math.sin(a2) * r2 * f) * randRange(0.95, 1.05);
-            addParticle({
-              x: x, y: y, px: x, py: y,
-              vx: vx, vy: vy,
-              drag: 0.965, grav: 0.036,
-              life: 1.0, decay: randRange(0.008, 0.012),
-              c: (p % 2 === 0 && f < 0.35) ? 1 : mainC,
-              coreC: 0,
-              size: randRange(11, 17) * sc,
-              star: s % 3 === 0,
-              twinkle: true,
-              ribbon: true,
-              trail: false
-            });
-          }
-        }
-        // Inner jewel core
-        for (let i = 0; i < 48; i++) {
-          const a = (i / 48) * Math.PI * 2;
-          const sp = randRange(1.2, 2.2) * sc;
-          addParticle({
-            x: x, y: y, px: x, py: y,
-            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-            drag: 0.96, grav: 0.03,
-            life: 0.92, decay: 0.012,
-            c: innerC, coreC: 0,
-            size: 13 * sc, star: true, twinkle: true, ribbon: false, trail: false
-          });
-        }
-      }
-
-      // 4) Multi-Break Crossette / Jewel Color Shells (bursts that split into secondary pops!)
-      function burstCrossetteShells(x, y, scale) {
-        const sc = scale || 1.0;
-        playBoom(1.02 * sc);
-        addFlash(x, y, 165 * sc, 'rgba(255,68,118,0.42)', 'rgba(255, 65, 118, ');
-        const palette = [4, 2, 5, 7, 8, 9, 10, 1];
-        const count = 10;
-        for (let i = 0; i < count; i++) {
-          const a = (i / count) * Math.PI * 2 + randRange(-0.12, 0.12);
-          const sp = randRange(3.6, 5.2) * sc;
-          addParticle({
-            x: x, y: y, px: x, py: y,
-            vx: Math.cos(a) * sp,
-            vy: Math.sin(a) * sp,
-            drag: 0.968, grav: 0.04,
-            life: 1.0, decay: 0.028,
-            c: palette[i % palette.length],
-            coreC: 0,
-            size: 16 * sc,
-            star: true, twinkle: false, ribbon: true, trail: true,
-            splitOnDeath: true,
-            splitCol: palette[(i + 2) % palette.length]
-          });
-        }
-      }
-
-      function spawnMiniSubBurst(x, y, col) {
-        playCrackle(3);
-        addFlash(x, y, 55, 'rgba(255,235,190,0.28)');
-        for (let i = 0; i < 24; i++) {
-          const a = (i / 24) * Math.PI * 2 + randRange(-0.1, 0.1);
-          const sp = randRange(1.2, 2.9);
-          addParticle({
-            x: x, y: y, px: x, py: y,
-            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-            drag: 0.955, grav: 0.045,
-            life: 0.9, decay: randRange(0.014, 0.022),
-            c: i % 3 === 0 ? 1 : col,
-            coreC: 0,
-            size: randRange(8, 13),
-            star: i % 2 === 0,
-            twinkle: true,
-            ribbon: true,
-            trail: false
-          });
-        }
-      }
-
-      // 5) Golden-Crimson Bridge Deck Fountains (erupting upward along the bridge!)
-      function fireBridgeFountains() {
-        playCrackle(9);
-        const deckY = bridgeGeometry.deckY || (horizonY - 22);
-        const xs = [0.16, 0.32, 0.50, 0.68, 0.84];
-        xs.forEach(function (xf) {
-          const fx = W * xf;
-          for (let i = 0; i < 38; i++) {
-            const delay = i * 24;
-            setTimeout(function () {
-              addParticle({
-                x: fx + randRange(-4, 4),
-                y: deckY - 3,
-                px: fx, py: deckY - 3,
-                vx: randRange(-0.9, 0.9),
-                vy: -randRange(3.2, 6.4),
-                drag: 0.975, grav: 0.095,
-                life: 0.95, decay: randRange(0.014, 0.022),
-                c: Math.random() < 0.38 ? 4 : (Math.random() < 0.7 ? 2 : 1),
-                coreC: 0,
-                size: randRange(8, 13),
-                star: Math.random() < 0.4,
-                twinkle: true,
-                ribbon: true,
-                trail: false
-              });
-            }, delay);
-          }
-        });
-      }
-
-      // 6) FESTIVE & ALIVE "SELAMAT TAHUN BARU 2027 [NAMA]" CELEBRATION!
-      const skyTributeEl = document.getElementById('skyTribute');
-      let tributeActiveTimer = 0;
-
-      function triggerGrandTribute() {
-        tributeActiveTimer = 8.8; // stays alive & sparkling for ~9 seconds!
-        if (skyTributeEl) skyTributeEl.classList.add('active');
-        playGalaChime();
-        playBoom(1.1);
-
-        // Explosive golden-crimson ring halo right behind the "2027" banner!
-        const cx = W * 0.5;
-        const cy = Math.max(H * 0.24, 155);
-        addFlash(cx, cy, 240, 'rgba(255,205,112,0.42)', 'rgba(255, 190, 95, ');
-
-        for (let i = 0; i < 120; i++) {
-          const a = (i / 120) * Math.PI * 2;
-          const sp = randRange(2.4, 6.2);
-          addParticle({
-            x: cx, y: cy, px: cx, py: cy,
-            vx: Math.cos(a) * sp * 1.45,
-            vy: Math.sin(a) * sp * 0.65,
-            drag: 0.958, grav: 0.024,
-            life: 1.0, decay: randRange(0.008, 0.014),
-            c: i % 3 === 0 ? 4 : (i % 2 === 0 ? 2 : 1),
-            coreC: 0,
-            size: randRange(10, 17),
-            star: true,
-            twinkle: true,
-            ribbon: true,
-            trail: false
-          });
-        }
-
-        // Flanking crimson-gold escort rockets left & right + bridge fountains!
-        launchRocket(0.14, 0.14, 0.28, 'star', 4, 2, 1.05);
-        launchRocket(0.86, 0.86, 0.28, 'star', 2, 4, 1.05);
-        setTimeout(function () {
-          launchRocket(0.24, 0.22, 0.22, 'chrys', 5, 1, 0.98);
-          launchRocket(0.76, 0.78, 0.22, 'chrys', 4, 2, 0.98);
-          fireBridgeFountains();
-        }, 420);
-      }
-
-      function launchRocket(startXNorm, targetXNorm, targetYNorm, kind, c1, c2, scale) {
-        playWhoosh();
-        const deckY = bridgeGeometry.deckY || (horizonY - 22);
-        rockets.push({
-          x: W * startXNorm,
-          y: deckY - 4,
-          px: W * startXNorm,
-          py: deckY - 4,
-          sx: W * startXNorm,
-          sy: deckY - 4,
-          tx: W * targetXNorm,
-          ty: horizonY * targetYNorm,
-          t: 0,
-          dur: randRange(0.58, 0.80),
-          sway: randRange(-26, 26),
-          kind: kind,
-          c1: c1,
-          c2: c2,
-          scale: scale || 1.0
-        });
-      }
-
-      function launchMegaSalvo() {
-        const lanes = [0.10, 0.23, 0.36, 0.50, 0.64, 0.77, 0.90];
-        const kinds = ['chrys', 'star', 'willow', 'crossette', 'willow', 'star', 'chrys'];
-        const pairs = [[4, 2], [2, 4], [5, 1], [4, 7], [2, 4], [4, 1], [5, 2]];
-        lanes.forEach(function (lx, idx) {
-          setTimeout(function () {
-            launchRocket(
-              lx,
-              lx + randRange(-0.04, 0.04),
-              randRange(0.16, 0.38),
-              kinds[idx],
-              pairs[idx][0],
-              pairs[idx][1],
-              idx === 3 ? 1.24 : 1.02
-            );
-          }, idx * 120);
-        });
-        fireBridgeFountains();
-      }
-
-      // ============================================================
-      // 8. 28-SECOND GRAND GALA CHOREOGRAPHY LOOP
-      // ============================================================
-      const CYCLE_SEC = 28.0;
-      const SCHEDULE = [
-        { t: 0.2, fn: function () {
-          launchRocket(0.18, 0.18, 0.34, 'chrys', 4, 2, 1.04);
-          launchRocket(0.35, 0.35, 0.25, 'star', 2, 4, 1.08);
-          launchRocket(0.50, 0.50, 0.20, 'willow', 4, 1, 1.26);
-          launchRocket(0.65, 0.65, 0.25, 'star', 4, 2, 1.08);
-          launchRocket(0.82, 0.82, 0.34, 'chrys', 5, 2, 1.04);
-          spawnComet();
-        }},
-        { t: 2.3, fn: function () {
-          triggerGrandTribute();
-          spawnPassingPlane();
-        }},
-        { t: 5.8, fn: function () {
-          launchRocket(0.26, 0.24, 0.32, 'crossette', 4, 7, 1.12);
-          launchRocket(0.74, 0.76, 0.32, 'crossette', 2, 8, 1.12);
-          spawnComet();
-        }},
-        { t: 8.6, fn: function () {
-          launchRocket(0.18, 0.18, 0.26, 'willow', 2, 4, 1.16);
-          launchRocket(0.50, 0.50, 0.22, 'chrys', 4, 2, 1.30);
-          launchRocket(0.82, 0.82, 0.26, 'willow', 4, 1, 1.16);
-        }},
-        { t: 11.8, fn: function () {
-          launchMegaSalvo();
-          spawnComet();
-        }},
-        { t: 15.6, fn: function () {
-          launchRocket(0.28, 0.26, 0.28, 'star', 5, 2, 1.14);
-          launchRocket(0.50, 0.50, 0.22, 'crossette', 4, 1, 1.22);
-          launchRocket(0.72, 0.74, 0.28, 'star', 2, 8, 1.14);
-          spawnPassingPlane();
-        }},
-        { t: 18.6, fn: function () {
-          triggerGrandTribute();
-        }},
-        { t: 22.8, fn: function () {
-          launchRocket(0.20, 0.20, 0.26, 'willow', 4, 2, 1.15);
-          launchRocket(0.40, 0.40, 0.22, 'chrys', 2, 4, 1.12);
-          launchRocket(0.60, 0.60, 0.22, 'chrys', 4, 1, 1.12);
-          launchRocket(0.80, 0.80, 0.26, 'willow', 2, 4, 1.15);
-          spawnComet();
-        }},
-        { t: 25.4, fn: function () {
-          fireBridgeFountains();
-          launchRocket(0.50, 0.50, 0.21, 'star', 4, 2, 1.28);
-        }}
-      ];
-
-      let showRunning = false;
-      let cycleTime = 0;
-      let triggeredIdx = -1;
-      let lastTs = 0;
-
-      function resize() {
-        W = Math.max(300, window.innerWidth);
-        H = Math.max(400, window.innerHeight);
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(W * DPR);
-        canvas.height = Math.floor(H * DPR);
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        buildCityAndBridgeLayer();
-        buildStarfield();
-        resizeTicketSky();
-      }
-      window.addEventListener('resize', resize);
-      resize();
-
-      // ============================================================
-      // 9. MAIN 60 FPS RENDER LOOP
-      // ============================================================
-      function renderLoop(ts) {
-        requestAnimationFrame(renderLoop);
-        if (!lastTs) lastTs = ts;
-        const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) * 0.001));
-        lastTs = ts;
-        const tSec = ts * 0.001;
-
-        if (showRunning) {
-          cycleTime += dt;
-          if (cycleTime >= CYCLE_SEC) {
-            cycleTime = 0;
-            triggeredIdx = -1;
-          }
-          for (let i = triggeredIdx + 1; i < SCHEDULE.length; i++) {
-            if (cycleTime >= SCHEDULE[i].t) {
-              triggeredIdx = i;
-              SCHEDULE[i].fn();
-            }
-          }
-
-          // Random ambient comets & passing planes so the sky is ALWAYS alive!
-          nextCometIn -= dt;
-          if (nextCometIn <= 0) {
-            spawnComet();
-            nextCometIn = randRange(3.2, 6.8);
-          }
-
-          nextPlaneIn -= dt;
-          if (nextPlaneIn <= 0 && passingPlanes.length < 2) {
-            spawnPassingPlane();
-            nextPlaneIn = randRange(11, 18);
-          }
-
-          // Alive fairy-spark emissions around the "2027" tribute banner while active!
-          if (tributeActiveTimer > 0) {
-            tributeActiveTimer -= dt;
-            if (Math.random() < 0.55 && !document.body.classList.contains('pass-open')) {
-              const bx = W * 0.5 + randRange(-Math.min(W * 0.36, 230), Math.min(W * 0.36, 230));
-              const by = H * 0.25 + randRange(-55, 65);
-              addParticle({
-                x: bx, y: by, px: bx, py: by,
-                vx: randRange(-0.35, 0.35),
-                vy: randRange(-0.9, -0.2),
-                drag: 0.98, grav: 0.008,
-                life: 0.85, decay: randRange(0.015, 0.025),
-                c: Math.random() < 0.4 ? 4 : (Math.random() < 0.7 ? 1 : 2),
-                coreC: 0,
-                size: randRange(9, 16),
-                star: true,
-                twinkle: true,
-                ribbon: false,
-                trail: false
-              });
-            }
-            if (tributeActiveTimer <= 0 && skyTributeEl) {
-              skyTributeEl.classList.remove('active');
-            }
-          }
-        }
-
-        // Update Boarding Pass internal animations
-        renderTicketSky(tSec);
-        updateRoutePlane(dt);
-
-        // 1. Rich Midnight Sky Gradient Base (clean clear so city, stars, plane & comets stay razor-crisp!)
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.globalAlpha = 1;
-        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-        skyGrad.addColorStop(0, '#04040e');
-        skyGrad.addColorStop(0.56, '#0a0516');
-        skyGrad.addColorStop(1, '#19081b');
-        ctx.fillStyle = skyGrad;
-        ctx.fillRect(0, 0, W, horizonY);
-
-        // Dynamic sky illumination flash whenever big fireworks explode
-        if (skyAmbientFlash > 0.004) {
-          skyAmbientFlash = Math.max(0, skyAmbientFlash - dt * 0.55);
-          const ambG = ctx.createRadialGradient(W * 0.5, horizonY * 0.45, 20, W * 0.5, horizonY * 0.55, W * 0.75);
-          ambG.addColorStop(0, skyAmbientColor + skyAmbientFlash.toFixed(3) + ')');
-          ambG.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = ambG;
-          ctx.fillRect(0, 0, W, horizonY);
-        }
-
-        // Deep water surface below horizonY
-        const waterGrad = ctx.createLinearGradient(0, horizonY, 0, H);
-        waterGrad.addColorStop(0, '#120718');
-        waterGrad.addColorStop(0.35, '#090410');
-        waterGrad.addColorStop(1, '#040208');
-        ctx.fillStyle = waterGrad;
-        ctx.fillRect(0, horizonY, W, H - horizonY);
-
-        // 2. Subtle Golden Constellations & Twinkling Multi-Layer Stars!
-        ctx.save();
-        ctx.strokeStyle = 'rgba(223, 184, 120, 0.11)';
-        ctx.lineWidth = 0.75;
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
         ctx.beginPath();
-        for (let i = 0; i < constellations.length; i++) {
-          ctx.moveTo(constellations[i][0].x, constellations[i][0].y);
-          ctx.lineTo(constellations[i][1].x, constellations[i][1].y);
-        }
-        ctx.stroke();
+        ctx.arc(this.x, this.y, Math.random() * 2 + 1, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
+      }
+    }
 
-        ctx.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          const tw = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
-          const a = s.baseA * tw;
-          if (s.sparkle) {
-            drawSprite(1, s.cIdx, s.x, s.y, (10 + s.r * 3.8) * (0.78 + 0.35 * tw), a);
-          } else {
-            ctx.globalAlpha = a;
-            ctx.fillStyle = COLORS[s.cIdx];
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fill();
+    class Firework {
+      constructor(targetX, targetY) {
+        this.x = Math.random() * width;
+        this.y = height;
+        this.targetX = targetX;
+        this.targetY = targetY;
+        const dx = targetX - this.x;
+        const dy = targetY - this.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const speed = Math.random() * 3 + 12;
+        this.vx = (dx / distance) * speed;
+        this.vy = (dy / distance) * speed;
+        this.trail = [];
+        this.exploded = false;
+        this.particles = [];
+        const hue = Math.random() * 360;
+        this.color = `hsl(${hue}, 100%, 65%)`;
+      }
+      update() {
+        if (!this.exploded) {
+          this.trail.push({x: this.x, y: this.y});
+          if (this.trail.length > 8) this.trail.shift();
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.vy >= 0 || Math.abs(this.y - this.targetY) < 15) {
+            this.exploded = true;
+            this.explode();
           }
+        } else {
+          this.particles.forEach(p => p.update());
+          this.particles = this.particles.filter(p => p.alpha > 0);
         }
-        ctx.globalAlpha = 1;
-
-        // 3. Passing Airplane & Falling Comets
-        ctx.globalCompositeOperation = 'source-over';
-        drawPassingPlanes(dt, tSec);
-        drawComets(dt);
-
-        // 4. Crisp Architectural City Skyline + Illuminated Suspension Bridge + Base Water Reflection
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.globalAlpha = 1;
-        ctx.drawImage(sceneryCanvas, 0, 0, W, H);
-
-        // Blinking Crimson Aviation Beacons on Skyscraper Spires & Bridge Towers
-        ctx.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < citySpireBeacons.length; i++) {
-          const sb = citySpireBeacons[i];
-          const blink = 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(tSec * 3.2 + sb.phase));
-          drawSprite(0, 4, sb.x, sb.y, 10, blink);
+      }
+      explode() {
+        const count = Math.floor(Math.random() * 40 + 50);
+        for (let i = 0; i < count; i++) {
+          this.particles.push(new Sparkle(this.x, this.y, this.color));
         }
-        for (let i = 0; i < bridgeBeacons.length; i++) {
-          const bb = bridgeBeacons[i];
-          const blink = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * 4.4 + bb.phase));
-          drawSprite(1, 4, bb.x, bb.y, 22, blink);
-        }
-
-        // Live Moving Bridge Traffic Lights (headlights right, taillights left) + tiny water reflections
-        const deckY = bridgeGeometry.deckY || (horizonY - 22);
-        for (let i = 0; i < bridgeTraffic.length; i++) {
-          const car = bridgeTraffic[i];
-          car.x += car.spd * dt;
-          if (car.dir > 0 && car.x > W + 10) car.x = -10;
-          if (car.dir < 0 && car.x < -10) car.x = W + 10;
-          const cy = car.dir > 0 ? deckY - 3 : deckY - 1;
-          const col = car.dir > 0 ? 1 : 4;
-          drawSprite(0, col, car.x, cy, 8.5, 0.88);
-          // Subtle reflection in water
-          const ry = horizonY + (horizonY - cy) * 0.45;
-          if (ry < H - 4) {
-            drawSprite(0, col, car.x + Math.sin(tSec * 4 + i) * 2, ry, 7, 0.24);
-          }
-        }
-
-        // 5. Explosion Radial Flashes
-        for (let i = flashes.length - 1; i >= 0; i--) {
-          const fl = flashes[i];
-          fl.life -= dt * 2.2;
-          if (fl.life <= 0) { flashes.splice(i, 1); continue; }
-          const g = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.r * (1.3 - fl.life * 0.3));
-          g.addColorStop(0, fl.color);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.globalAlpha = fl.life;
-          ctx.fillStyle = g;
+      }
+      draw(ctx) {
+        if (!this.exploded) {
           ctx.beginPath();
-          ctx.arc(fl.x, fl.y, fl.r * 1.25, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // 6. Rising Firework Rockets with Glowing Tails
-        for (let i = rockets.length - 1; i >= 0; i--) {
-          const rk = rockets[i];
-          rk.px = rk.x;
-          rk.py = rk.y;
-          rk.t += dt / rk.dur;
-          if (rk.t >= 1) {
-            if (rk.kind === 'chrys') burstChrysanthemum(rk.tx, rk.ty, rk.c1, rk.c2, rk.scale);
-            else if (rk.kind === 'willow') burstRoyalWillow(rk.tx, rk.ty, rk.c1, rk.c2, rk.scale);
-            else if (rk.kind === 'star') burstStarShape(rk.tx, rk.ty, rk.c1, rk.c2, rk.scale);
-            else burstCrossetteShells(rk.tx, rk.ty, rk.scale);
-            rockets.splice(i, 1);
-            continue;
+          ctx.strokeStyle = this.color;
+          ctx.lineWidth = 2;
+          ctx.moveTo(this.x, this.y);
+          for (let i = this.trail.length - 1; i >= 0; i--) {
+            ctx.lineTo(this.trail[i].x, this.trail[i].y);
           }
-          const ease = 1 - Math.pow(1 - rk.t, 2.2);
-          rk.x = rk.sx + (rk.tx - rk.sx) * ease + Math.sin(rk.t * Math.PI * 2) * rk.sway * (1 - rk.t);
-          rk.y = rk.sy + (rk.ty - rk.sy) * ease;
-
-          ctx.globalAlpha = 0.85;
-          ctx.strokeStyle = COLORS[rk.c1];
-          ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          ctx.moveTo(rk.px, rk.py);
-          ctx.lineTo(rk.x, rk.y);
           ctx.stroke();
-          drawSprite(1, 0, rk.x, rk.y, 16, 1.0);
-          drawSprite(0, rk.c1, rk.x, rk.y + 4, 14, 0.85);
-
-          if (Math.random() < 0.92) {
-            addParticle({
-              x: rk.x + randRange(-2, 2), y: rk.y + 5,
-              px: rk.x, py: rk.y + 5,
-              vx: randRange(-0.5, 0.5), vy: randRange(0.5, 1.2),
-              drag: 0.95, grav: 0.03,
-              life: 0.52, decay: 0.028,
-              c: Math.random() < 0.5 ? 2 : 4, coreC: 1,
-              size: 9, star: false, twinkle: false, ribbon: false, trail: false
-            });
-          }
-        }
-
-        // 7. Firework Particles (Luminous Ribbons + Sparking Heads + Shimmering Water Reflections)
-        const stepFactor = dt * 60;
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.px = p.x;
-          p.py = p.y;
-          p.life -= p.decay * stepFactor;
-          if (p.life <= 0) {
-            if (p.splitOnDeath) spawnMiniSubBurst(p.x, p.y, p.splitCol);
-            particles.splice(i, 1);
-            continue;
-          }
-
-          const d = Math.pow(p.drag, stepFactor);
-          p.vx *= d;
-          p.vy = p.vy * d + p.grav * stepFactor;
-          p.x += p.vx * stepFactor;
-          p.y += p.vy * stepFactor;
-
-          if (p.trail && p.life > 0.34 && Math.random() < 0.08) {
-            addParticle({
-              x: p.x, y: p.y, px: p.x, py: p.y,
-              vx: p.vx * 0.14 + randRange(-0.3, 0.3),
-              vy: p.vy * 0.14 + 0.18,
-              drag: 0.94, grav: 0.024,
-              life: 0.42, decay: 0.024,
-              c: p.c, coreC: p.c,
-              size: 7.5, star: false, twinkle: true, ribbon: false, trail: false
-            });
-          }
-
-          if (p.y > horizonY + 2) continue;
-
-          let alpha = Math.min(1, p.life * 1.45);
-          if (p.twinkle) alpha *= 0.62 + 0.38 * Math.sin(tSec * 18 + i);
-          const colIdx = p.life > 0.85 ? p.coreC : p.c;
-
-          // Smooth glowing motion ribbon for rich firework fronds!
-          if (p.ribbon) {
-            ctx.globalAlpha = alpha * 0.68;
-            ctx.strokeStyle = COLORS[colIdx];
-            ctx.lineWidth = Math.max(1.1, p.size * 0.14);
-            ctx.beginPath();
-            ctx.moveTo(p.px - p.vx * 1.4, p.py - p.vy * 1.4);
-            ctx.lineTo(p.x, p.y);
-            ctx.stroke();
-          }
-
-          drawSprite(p.star ? 1 : 0, colIdx, p.x, p.y, p.size * (0.55 + 0.45 * p.life), alpha);
-
-          // Shimmering horizontal water reflection below the bridge!
-          if ((i & 1) === 0 && p.y > horizonY * 0.08) {
-            const ry = horizonY + (horizonY - p.y) * 0.36;
-            if (ry < H - 3) {
-              const waveX = Math.sin(tSec * 4.8 + ry * 0.2 + i) * 5.5;
-              ctx.globalAlpha = alpha * 0.32;
-              ctx.fillStyle = COLORS[colIdx];
-              ctx.fillRect(p.x + waveX - p.size * 0.45, ry, p.size * 0.9, 1.8);
-            }
-          }
-        }
-
-        // Subtle shimmering horizontal water wave highlights across the harbor
-        ctx.globalAlpha = 0.12;
-        ctx.fillStyle = '#ffebc2';
-        for (let wy = horizonY + 6; wy < H - 6; wy += 12) {
-          const wx = ((Math.sin(tSec * 0.7 + wy * 0.35) * 0.5 + 0.5) * W);
-          ctx.fillRect(wx - 28, wy, 56, 1);
-        }
-
-        ctx.globalAlpha = 1;
-        ctx.globalCompositeOperation = 'source-over';
-      }
-
-      // ============================================================
-      // 10. UI & INTERACTIVE BOARDING PASS CONTROLS
-      // ============================================================
-      const gateOverlay = document.getElementById('gateOverlay');
-      const checkInForm = document.getElementById('checkInForm');
-      const guestNameInput = document.getElementById('guestNameInput');
-      const nameError = document.getElementById('nameError');
-      const tributeNameEl = document.getElementById('tributeName');
-      const hudBrandText = document.getElementById('hudBrandText');
-      const dockBtnText = document.getElementById('dockBtnText');
-      const paxNameEl = document.getElementById('paxNameEl');
-      const letterGuestNameEl = document.getElementById('letterGuestName');
-      const barcodeSerialEl = document.getElementById('barcodeSerialEl');
-      const musicBtn = document.getElementById('musicBtn');
-      const soundBtn = document.getElementById('soundBtn');
-      const tributeBtn = document.getElementById('tributeBtn');
-      const salvoBtn = document.getElementById('salvoBtn');
-      const togglePassBtn = document.getElementById('togglePassBtn');
-      const openPassDockBtn = document.getElementById('openPassDockBtn');
-      const closePassBtn = document.getElementById('closePassBtn');
-      const salvoFromModalBtn = document.getElementById('salvoFromModalBtn');
-      const changeNameBtn = document.getElementById('changeNameBtn');
-      const passModal = document.getElementById('passModal');
-      const ticketCard = document.getElementById('ticketCard');
-      const stampBtn = document.getElementById('stampBtn');
-      const stampMainTxt = document.getElementById('stampMainTxt');
-      const boardNowBtn = document.getElementById('boardNowBtn');
-      const boardNowLabel = document.getElementById('boardNowLabel');
-      const stubDetachWrap = document.getElementById('stubDetachWrap');
-      const lowerTearLine = document.getElementById('lowerTearLine');
-      const barcodeStatus = document.getElementById('barcodeStatus');
-      const statusDot = document.getElementById('statusDot');
-      const statusText = document.getElementById('statusText');
-      const tapHint = document.getElementById('tapHint');
-
-      let isBoarded = false;
-      let guestNameDisplay = 'Teman';
-      let guestNameUpper = 'TEMAN';
-
-      function formatGuestName(raw) {
-        const cleaned = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 22);
-        if (!cleaned) return '';
-        // If user typed all lowercase, gently convert to Title Case
-        if (cleaned === cleaned.toLowerCase()) {
-          return cleaned.replace(/(^|\s)\S/g, function (m) { return m.toUpperCase(); });
-        }
-        return cleaned;
-      }
-
-      function applyGuestName(name) {
-        guestNameDisplay = name;
-        guestNameUpper = name.toUpperCase();
-        document.title = 'Selamat Tahun Baru 2027 — ' + guestNameDisplay;
-        if (tributeNameEl) tributeNameEl.textContent = guestNameUpper;
-        if (hudBrandText) hudBrandText.textContent = 'FLIGHT NY-2027 • ' + guestNameUpper;
-        if (dockBtnText) dockBtnText.textContent = 'Buka Boarding Pass untuk ' + guestNameDisplay;
-        if (paxNameEl) {
-          paxNameEl.setAttribute('data-flap', guestNameUpper);
-          paxNameEl.textContent = guestNameUpper;
-        }
-        if (letterGuestNameEl) letterGuestNameEl.textContent = guestNameDisplay;
-        if (barcodeSerialEl) barcodeSerialEl.textContent = 'NY-2027 • ' + guestNameUpper + ' • SEAT 01A';
-      }
-
-      // Optional URL query prefill (?nama=Budi or ?to=Budi)
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const urlName = params.get('nama') || params.get('name') || params.get('to');
-        if (urlName && guestNameInput) {
-          guestNameInput.value = formatGuestName(urlName);
-        }
-      } catch (e) {}
-
-      if (guestNameInput) {
-        guestNameInput.addEventListener('input', function () {
-          guestNameInput.classList.remove('error');
-          if (nameError) nameError.textContent = '';
-        });
-      }
-
-      function setPassOpen(isOpen) {
-        if (isOpen) {
-          document.body.classList.add('pass-open');
-          togglePassBtn.textContent = '✕ Tutup';
-          passModal.scrollTop = 0;
-          planeProg = 0;
-          setTimeout(resizeTicketSky, 60);
-          runSplitFlapReveal();
         } else {
-          document.body.classList.remove('pass-open');
-          togglePassBtn.textContent = '🎫 Tiket';
+          this.particles.forEach(p => p.draw(ctx));
         }
       }
+    }
 
-      checkInForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const formatted = formatGuestName(guestNameInput ? guestNameInput.value : '');
-        if (!formatted) {
-          if (nameError) nameError.textContent = 'Ketik nama kamu dulu ya sebelum lepas landas ✦';
-          if (guestNameInput) {
-            guestNameInput.classList.remove('error');
-            void guestNameInput.offsetWidth;
-            guestNameInput.classList.add('error');
-            guestNameInput.focus();
-          }
-          playSoftPing(360);
-          return;
+    class SkyLantern {
+      constructor(x, y, text = "", isHero = false) {
+        this.x = x || Math.random() * width;
+        this.y = y || height + 50;
+        this.targetSize = isHero ? 32 : Math.random() * 10 + 8;
+        this.size = isHero ? 14 : this.targetSize;
+        this.isHero = isHero;
+        this.text = text;
+        this.vx = (Math.random() - 0.5) * 0.6;
+        this.vy = -(Math.random() * 0.6 + (isHero ? 0.9 : 0.5));
+        this.alpha = 0;
+        this.glowPulse = 0;
+        this.createdAt = Date.now();
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vx += (Math.sin(Date.now() / 800) * 0.02);
+        if (this.alpha < 1) this.alpha += 0.02;
+        if (this.isHero && this.size < this.targetSize) {
+          this.size += 0.3;
+        }
+        this.glowPulse = Math.sin(Date.now() / 200) * 0.15 + 0.85;
+      }
+      draw(ctx) {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+
+        // Lantern glowing fire under
+        ctx.shadowBlur = this.size * 1.5;
+        ctx.shadowColor = `rgba(245, 158, 11, ${0.8 * this.glowPulse})`;
+
+        // Paper lantern body
+        ctx.fillStyle = `rgba(245, 140, 10, ${0.9 * this.glowPulse})`;
+        ctx.strokeStyle = `rgba(217, 119, 6, 1)`;
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        const w = this.size * 1.1;
+        const h = this.size * 1.5;
+
+        // Traditional sky lantern trapezoid shape
+        ctx.moveTo(this.x - w * 0.7, this.y + h * 0.4);
+        ctx.quadraticCurveTo(this.x - w * 1.1, this.y - h * 0.4, this.x - w * 0.9, this.y - h * 0.5);
+        ctx.quadraticCurveTo(this.x, this.y - h * 0.65, this.x + w * 0.9, this.y - h * 0.5);
+        ctx.quadraticCurveTo(this.x + w * 1.1, this.y - h * 0.4, this.x + w * 0.7, this.y + h * 0.4);
+        ctx.quadraticCurveTo(this.x, this.y + h * 0.55, this.x - w * 0.7, this.y + h * 0.4);
+        ctx.fill();
+        ctx.stroke();
+
+        // Lantern interior flame glow
+        ctx.fillStyle = `rgba(255, 230, 150, ${0.95 * this.glowPulse})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y + h * 0.25, w * 0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hero Lantern Text
+        if (this.isHero && this.text) {
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = "rgba(10, 10, 15, 0.85)";
+          ctx.font = "bold 9px 'Plus Jakarta Sans'";
+          ctx.textAlign = "center";
+          // Truncate text if long
+          const displayTxt = this.text.length > 20 ? this.text.substring(0, 18) + "..." : this.text;
+          ctx.fillText(displayTxt, this.x, this.y - 2);
+          ctx.fillStyle = "rgba(45, 15, 0, 0.9)";
+          ctx.font = "600 7px 'Plus Jakarta Sans'";
+          ctx.fillText(`✨ ${passengerName} ✨`, this.x, this.y + 10);
         }
 
-        applyGuestName(formatted);
-        if (guestNameInput) guestNameInput.blur();
-        initAudio();
-        startBackgroundMusic();
-        gateOverlay.classList.add('hidden');
-        document.body.classList.add('show-live');
-        showRunning = true;
-        cycleTime = 0;
-        triggeredIdx = -1;
-        window.scrollTo(0, 0);
-        setTimeout(function () {
-          if (tapHint) tapHint.style.opacity = '0';
-        }, 6500);
-      });
+        ctx.restore();
+      }
+    }
 
-      changeNameBtn.addEventListener('click', function () {
-        initAudio();
-        setPassOpen(false);
-        gateOverlay.classList.remove('hidden');
-        if (guestNameInput) {
-          guestNameInput.value = guestNameDisplay;
-          setTimeout(function () {
-            guestNameInput.focus();
-            guestNameInput.select();
-          }, 180);
-        }
-      });
+    let fireworks = [];
+    let lanterns = [];
 
-      togglePassBtn.addEventListener('click', function () {
-        initAudio();
-        setPassOpen(!document.body.classList.contains('pass-open'));
-      });
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
 
-      openPassDockBtn.addEventListener('click', function () {
-        initAudio();
-        playGalaChime();
-        setPassOpen(true);
-      });
-
-      closePassBtn.addEventListener('click', function () {
-        setPassOpen(false);
-      });
-
-      passModal.addEventListener('click', function (e) {
-        if (e.target === passModal) setPassOpen(false);
-      });
-
-      function updateMusicBtnUI() {
-        if (!musicBtn) return;
-        musicBtn.classList.toggle('music-on', musicEnabled);
-        musicBtn.innerHTML = musicEnabled
-          ? '🎵 <span class="lbl-hide-sm">Musik</span>'
-          : '🔇 <span class="lbl-hide-sm">Musik</span>';
+      // Background stars subtle glow
+      ctx.fillStyle = "rgba(255, 255, 255, 0.15)";
+      for (let i = 0; i < 25; i++) {
+        const sx = (Math.sin(i + Date.now() / 1000) * 0.5 + 0.5) * width;
+        const sy = ((i * 37) % height);
+        ctx.fillRect(sx, sy, 1.2, 1.2);
       }
 
-      if (musicBtn) {
-        musicBtn.addEventListener('click', function () {
-          initAudio();
-          musicEnabled = !musicEnabled;
-          updateMusicBtnUI();
-          if (musicEnabled) {
-            startBackgroundMusic();
-            showToast('🎵 Musik nyala — suara kembang api dipelankan');
-          } else {
-            stopBackgroundMusic();
-            showToast('🔇 Musik mati — suara kembang api diperbesar');
-          }
-        });
+      // Update & Draw Lanterns
+      lanterns.forEach(l => {
+        l.update();
+        l.draw(ctx);
+      });
+      // Keep offscreen lanterns out
+      lanterns = lanterns.filter(l => l.y > -100);
+
+      // Randomly spawn background lanterns
+      if (Math.random() < 0.025 && lanterns.length < 120) {
+        lanterns.push(new SkyLantern(Math.random() * width, height + 20));
       }
 
-      soundBtn.addEventListener('click', function () {
-        initAudio();
-        soundEnabled = !soundEnabled;
-        soundBtn.innerHTML = soundEnabled
-          ? '🔊 <span class="lbl-hide-sm">SFX</span>'
-          : '🔇 <span class="lbl-hide-sm">SFX</span>';
+      // Update & Draw Fireworks
+      fireworks.forEach(f => {
+        f.update();
+        f.draw(ctx);
       });
+      fireworks = fireworks.filter(f => !f.exploded || f.particles.length > 0);
 
-      tributeBtn.addEventListener('click', function () {
-        initAudio();
-        setPassOpen(false);
-        triggerGrandTribute();
-      });
-
-      salvoBtn.addEventListener('click', function () {
-        initAudio();
-        launchMegaSalvo();
-      });
-
-      salvoFromModalBtn.addEventListener('click', function () {
-        initAudio();
-        setPassOpen(false);
-        launchMegaSalvo();
-      });
-
-      document.querySelectorAll('.allow-item').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          initAudio();
-          const packed = btn.classList.toggle('packed');
-          btn.querySelector('.pill-ico').textContent = packed ? '✓' : '✦';
-          playSoftPing(packed ? 980 : 660);
-          if (packed) showToast('✓ Bagasi siap dibawa ke 2027!');
-        });
-      });
-
-      document.querySelectorAll('.leave-item').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          initAudio();
-          const discarded = btn.classList.toggle('discarded');
-          btn.querySelector('.pill-ico').textContent = discarded ? '✓' : '×';
-          playSoftPing(discarded ? 520 : 420);
-          if (discarded) {
-            showToast(btn.getAttribute('data-toast') || '✦ Ditinggal di 2026 — lanjut lebih lega!');
-            launchRocket(0.50, 0.50, 0.25, 'star', 2, 4, 0.9);
-          }
-        });
-      });
-
-      stampBtn.addEventListener('click', function () {
-        initAudio();
-        playGalaChime();
-        stampBtn.classList.remove('restamp');
-        void stampBtn.offsetWidth;
-        stampBtn.classList.add('restamp');
-        launchRocket(0.22, 0.22, 0.26, 'star', 4, 2, 1.05);
-        launchRocket(0.78, 0.78, 0.26, 'star', 2, 4, 1.05);
-        showToast('✦ Passport 2027 disetujui!');
-      });
-
-      boardNowBtn.addEventListener('click', function () {
-        initAudio();
-        isBoarded = !isBoarded;
-        if (isBoarded) {
-          playTearSound();
-          setTimeout(playGalaChime, 140);
-          stubDetachWrap.classList.add('torn');
-          lowerTearLine.classList.add('tear-active');
-          boardNowBtn.classList.add('boarded');
-          boardNowLabel.textContent = '✓ Boarded — Selamat Tahun Baru 2027!';
-          barcodeStatus.textContent = '● VERIFIED';
-          statusText.textContent = 'BOARDED';
-          statusDot.classList.add('boarded');
-          if (stampMainTxt) stampMainTxt.textContent = 'BOARDED';
-
-          stampBtn.classList.remove('restamp');
-          void stampBtn.offsetWidth;
-          stampBtn.classList.add('restamp');
-
-          launchMegaSalvo();
-          showToast('✈ Boarding 2027 berhasil — Selamat Tahun Baru, ' + guestNameDisplay + '!');
-        } else {
-          playSoftPing(620);
-          stubDetachWrap.classList.remove('torn');
-          lowerTearLine.classList.remove('tear-active');
-          boardNowBtn.classList.remove('boarded');
-          boardNowLabel.textContent = 'Sobek & Validasi Boarding 2027';
-          barcodeStatus.textContent = '● READY';
-          statusText.textContent = 'ON TIME';
-          statusDot.classList.remove('boarded');
-          if (stampMainTxt) stampMainTxt.textContent = 'APPROVED';
-        }
-      });
-
-      // Tap anywhere on the night sky to launch custom vibrant fireworks!
-      const tapPalette = [[4, 2], [2, 4], [5, 1], [4, 7], [2, 8], [4, 9]];
-      const tapKinds = ['chrys', 'star', 'willow', 'crossette'];
-      let tapCount = 0;
-      stageEl.addEventListener('pointerdown', function (e) {
-        if (!showRunning || document.body.classList.contains('pass-open') || !gateOverlay.classList.contains('hidden')) return;
-        initAudio();
-        const nx = Math.max(0.08, Math.min(0.92, e.clientX / W));
-        const ny = Math.max(0.12, Math.min(0.68, e.clientY / horizonY));
-        const pair = tapPalette[tapCount % tapPalette.length];
-        launchRocket(nx, nx, ny, tapKinds[tapCount % tapKinds.length], pair[0], pair[1], 1.12);
-        tapCount++;
-        if (tapHint) tapHint.style.opacity = '0';
-      });
-
-      // Interactive 3D tilt + gold foil spotlight on desktop hover
-      if (window.matchMedia('(pointer: fine)').matches) {
-        ticketCard.addEventListener('mouseenter', function () {
-          ticketCard.classList.remove('idle-float');
-        });
-        ticketCard.addEventListener('mousemove', function (e) {
-          const rect = ticketCard.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width;
-          const py = (e.clientY - rect.top) / rect.height;
-          ticketCard.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-          ticketCard.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-          if (document.body.classList.contains('pass-open')) {
-            const rx = (0.5 - py) * 5.2;
-            const ry = (px - 0.5) * 6.4;
-            ticketCard.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-          }
-        });
-        ticketCard.addEventListener('mouseleave', function () {
-          if (document.body.classList.contains('pass-open')) {
-            ticketCard.style.transform = '';
-            ticketCard.classList.add('idle-float');
-          }
-        });
+      // Random background fireworks
+      if (Math.random() < 0.015 && fireworks.length < 5) {
+        fireworks.push(new Firework(Math.random() * width, Math.random() * height * 0.5 + 50));
       }
 
-      requestAnimationFrame(renderLoop);
-    })();
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    // Audio Playback Handler
+    function playAudio() {
+      bgAudio.play().then(() => {
+        muteBtn.classList.remove('hidden');
+        isMuted = false;
+        muteIcon.className = "fa-solid fa-volume-high";
+      }).catch(err => console.log("Audio waiting for user action:", err));
+    }
+
+    muteBtn.addEventListener('click', () => {
+      if (isMuted) {
+        bgAudio.muted = false;
+        isMuted = false;
+        muteIcon.className = "fa-solid fa-volume-high";
+      } else {
+        bgAudio.muted = true;
+        isMuted = true;
+        muteIcon.className = "fa-solid fa-volume-xmark";
+      }
+    });
+
+    // Handle Screen 1 -> Screen 2 (Check In)
+    btnCheckIn.addEventListener('click', () => {
+      const nameVal = passengerNameInput.value.trim();
+      if (nameVal) {
+        passengerName = nameVal.toUpperCase();
+      }
+      ticketName.textContent = passengerName;
+
+      screenCheckIn.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        screenCheckIn.classList.add('hidden');
+        screenTicket.classList.remove('hidden');
+        screenTicket.classList.add('opacity-100');
+      }, 400);
+    });
+
+    // Ticket Tear Event (Screen 2 -> Screen 3)
+    ticketStub.addEventListener('click', executeTearAnimation);
+
+    function executeTearAnimation() {
+      // Play tearing sound
+      tearSound.currentTime = 0;
+      tearSound.play().catch(() => {});
+      
+      // Haptic feedback if available
+      if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+
+      // Apply separation animation
+      ticketStub.classList.add('ticket-stub-torn');
+      ticketMain.classList.add('ticket-main-torn');
+
+      // Start music
+      playAudio();
+
+      // Trigger burst of sparks behind ticket
+      const rect = ticketContainer.getBoundingClientRect();
+      const tearY = rect.top + rect.height * 0.65;
+      for (let i = 0; i < 30; i++) {
+        fireworks.push(new Firework(rect.left + Math.random() * rect.width, tearY - 40));
+      }
+
+      // Transition to Lantern Screen
+      setTimeout(() => {
+        screenTicket.classList.add('hidden');
+        screenLantern.classList.remove('hidden');
+        screenLantern.classList.add('opacity-100');
+        wishText.focus();
+      }, 1100);
+    }
+
+    // Fly Lantern Event (Screen 3 -> Screen 4 Finale)
+    btnFlyLantern.addEventListener('click', () => {
+      const wish = wishText.value.trim() || "Semoga di tahun 2027 ini penuh kebahagiaan, kedamaian, dan dikelilingi orang-orang baik.";
+      finaleWishDisplay.textContent = `"${wish}"`;
+      finaleName.textContent = passengerName;
+
+      // Create Hero Lantern
+      const heroX = width / 2;
+      const heroY = height - 100;
+      const heroLantern = new SkyLantern(heroX, heroY, wish, true);
+      lanterns.push(heroLantern);
+
+      // Create floating lantern fleet
+      for (let i = 0; i < 35; i++) {
+        setTimeout(() => {
+          lanterns.push(new SkyLantern(
+            width / 2 + (Math.random() - 0.5) * 200,
+            height + Math.random() * 60,
+            "",
+            false
+          ));
+        }, i * 80);
+      }
+
+      // Firework celebratory burst
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          fireworks.push(new Firework(
+            Math.random() * width,
+            Math.random() * height * 0.4 + 40
+          ));
+        }, i * 350);
+      }
+
+      // Transition screen
+      screenLantern.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        screenLantern.classList.add('hidden');
+        screenFinale.classList.remove('hidden');
+        setTimeout(() => {
+          screenFinale.classList.remove('opacity-0', 'scale-95');
+          screenFinale.classList.add('opacity-100', 'scale-100');
+        }, 50);
+      }, 600);
+    });
+
+    // Fly Another Wish
+    btnFlyAnother.addEventListener('click', () => {
+      wishText.value = "";
+      screenFinale.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        screenFinale.classList.add('hidden');
+        screenLantern.classList.remove('hidden');
+        screenLantern.classList.add('opacity-100');
+        wishText.focus();
+      }, 500);
+    });
+
+    // Toggle Music in Finale
+    btnPlayMusicToggle.addEventListener('click', () => {
+      if (bgAudio.paused) {
+        bgAudio.play();
+        btnPlayMusicToggle.innerHTML = '<i class="fa-solid fa-pause text-amber-400"></i> Jeda Musik';
+        muteIcon.className = "fa-solid fa-volume-high";
+      } else {
+        bgAudio.pause();
+        btnPlayMusicToggle.innerHTML = '<i class="fa-solid fa-play text-amber-400"></i> Putar Musik';
+        muteIcon.className = "fa-solid fa-volume-xmark";
+      }
+    });
   </script>
 </body>
 </html>
